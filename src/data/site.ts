@@ -1,0 +1,156 @@
+// Single source of truth for every word on the site.
+// Edit here; components only render.
+
+export const profile = {
+  first: 'Srusti',
+  last: 'Patel',
+  fullName: 'Srusti Deepak Patel',
+  role: 'Full-Stack Engineer',
+  location: 'Ahmedabad, India',
+  status: 'Open to SWE internships & full-stack roles',
+  intro:
+    'Computer Engineering student at LJIET who already shipped to production. I like the unglamorous parts: offline sync, end-to-end encryption, strict types and code that survives review.',
+  email: 'patelsrusti455@gmail.com',
+  github: 'https://github.com/Srusti118',
+  linkedin: 'https://www.linkedin.com/in/srusti-patel-b8302b333/',
+} as const
+
+export type Mock = 'leadx' | 'yappy' | 'diary'
+
+export interface Project {
+  id: Mock
+  name: string
+  kicker: string
+  line: string
+  summary: string
+  points: readonly { title: string; body: string }[]
+  stack: readonly string[]
+  live?: string
+  code?: string
+  tone: 'violet' | 'mint' | 'peach'
+}
+
+export const projects: readonly Project[] = [
+  {
+    id: 'yappy',
+    name: 'Yappy',
+    kicker: 'E2E encrypted chat · WebRTC',
+    line: 'Chat where the server never sees a single message.',
+    summary:
+      'Real-time messaging, voice and video calls, and screen sharing. Keys are generated and kept on the client, so the backend only ever relays ciphertext.',
+    points: [
+      { title: 'Zero-knowledge crypto', body: 'ECDH P-256 key exchange + AES-GCM-256 via Web Crypto, keypairs stored as JWK in IndexedDB.' },
+      { title: 'Peer-to-peer media', body: 'WebRTC calls and screen share, signalled over Socket.IO, with live mute and camera controls.' },
+      { title: 'Sessions that stick', body: 'Better Auth with 30-day partitioned cookies (works in WebViews) and a service-worker offline queue.' },
+    ],
+    stack: ['React', 'Node.js', 'Socket.IO', 'WebRTC', 'Web Crypto', 'MongoDB', 'Better Auth'],
+    live: 'https://yappy-eta.vercel.app',
+    code: 'https://github.com/Srusti118/Yappy',
+    tone: 'violet',
+  },
+  {
+    id: 'diary',
+    name: 'Dear Diary',
+    kicker: 'Offline-first PWA · custom sync engine',
+    line: 'A journal that keeps working when the Wi-Fi doesn’t.',
+    summary:
+      'A Dockerised React 19 PWA with a hand-written sync engine. Write offline for a week and it replays cleanly, with no duplicates and no orphaned entries.',
+    points: [
+      { title: 'Mutation compaction', body: 'Queued offline edits collapse before replay: create-then-delete cancels out, repeated patches merge.' },
+      { title: 'In-flight ID remapping', body: 'Temporary client IDs are rewritten across the pending queue the moment the server issues real ones.' },
+      { title: 'Hardened PWA shell', body: 'Network-first navigation, lazy-chunk recovery, Safari offline detection, VAPID push reminders on cron.' },
+    ],
+    stack: ['React 19', 'Node.js', 'MongoDB', 'IndexedDB', 'Service Workers', 'Web Push', 'Docker'],
+    live: 'https://journal-app-five-iota.vercel.app',
+    code: 'https://github.com/Srusti118/DearDiary-JournalApp',
+    tone: 'peach',
+  },
+  {
+    id: 'leadx',
+    name: 'LeadX',
+    kicker: 'Lead generation & qualification',
+    line: 'Raw outreach signals in, a clean prospect pipeline out.',
+    summary:
+      'Replaces messy outreach spreadsheets with one workspace that captures, enriches and qualifies leads, validating every payload before it reaches the board.',
+    points: [
+      { title: 'Staged pipeline', body: 'Capture → enrich → qualify → hand off, so operators go from discovery to follow-up in one place.' },
+      { title: 'Contract safety', body: 'Zod schemas at every API boundary; malformed prospects never reach the board.' },
+      { title: 'Built for action', body: 'Designed around conversion states and intent, not vanity charts.' },
+    ],
+    stack: ['TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Zod'],
+    tone: 'mint',
+  },
+]
+
+export const moreBuilds = [
+  {
+    name: 'Live Auction',
+    body: 'Real-time bidding with single-winner resolution and anti-sniping extensions.',
+    stack: 'Next.js · WebSockets · PostgreSQL · Orchid ORM',
+    href: 'https://github.com/Srusti118/Live_Auction',
+  },
+  {
+    name: 'BrainCrate',
+    body: 'Developer productivity kit: SQL triggers, timed coding challenges, task tracking.',
+    stack: 'Java · SQL',
+    href: 'https://github.com/Srusti118/BrainCrate---the-developer-productivity-kit',
+  },
+  {
+    name: 'ToDoAppJS',
+    body: 'The 15-day sprint app: one new full-stack concept every day, in strict TypeScript.',
+    stack: 'TypeScript · React · Node.js',
+    href: 'https://to-do-app-js-alpha.vercel.app',
+  },
+] as const
+
+export const journey = [
+  {
+    when: 'Feb – Aug 2026',
+    title: 'Full-Stack Developer Intern',
+    org: 'Tezi App',
+    body: 'Got in through a 15-day sprint, learning one core topic a day, then went straight to review-driven production work.',
+    bullets: [
+      'Shipped my first production PR on the Journal app: oRPC, Orchid ORM, Better Auth, PostgreSQL, Docker.',
+      'Owned the UI, API integration, state, Sentry and migrations for HelioCoach, launched on Product Hunt.',
+      'Learned Flutter & Dart on the job to port HelioCoach from PWA to native mobile.',
+    ],
+    tags: ['oRPC', 'Orchid ORM', 'PostgreSQL', 'Docker', 'Sentry', 'Flutter'],
+  },
+  {
+    when: '2024 – now',
+    title: 'B.E. Computer Engineering',
+    org: 'LJ Institute of Engineering & Technology',
+    body: 'Climbing every semester while co-founding BinaryBrains, a 1,200+ student developer community, and volunteering with JUG Ahmedabad.',
+    bullets: [
+      'BinaryBrains: daily tech updates, peer-learning cohorts, AI meetups, workshops and internship referrals.',
+      'Java User Group: meetup volunteering, speaker coordination, student outreach.',
+    ],
+    tags: ['BinaryBrains', 'JUG Ahmedabad', 'AI workshops'],
+  },
+  {
+    when: 'until 2024',
+    title: 'School & competitive prep',
+    org: 'Doon International Public School',
+    body: 'Olympiads and JEE taught me the habit I still use: find the gap, show up daily, keep going.',
+    bullets: [
+      'State-level Olympiad qualifier: gold in maths (school), silver interschool.',
+      'JEE Mains 94.34 percentile; JEE Advanced 92 against a 98 cutoff.',
+    ],
+    tags: ['Olympiad gold', 'JEE Mains 94.34'],
+  },
+] as const
+
+export const spi = [
+  { sem: 'S1', value: 9.5 },
+  { sem: 'S2', value: 8.89 },
+  { sem: 'S3', value: 9.75 },
+  { sem: 'S4', value: 10 },
+] as const
+
+export const stack = [
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'Dart', 'Python', 'Rust', 'Solidity'] },
+  { group: 'Frontend & mobile', items: ['React 19', 'Next.js', 'Flutter', 'Tailwind CSS', 'PWAs', 'Motion'] },
+  { group: 'Backend & real-time', items: ['Node.js', 'Express', 'oRPC', 'Socket.IO', 'WebSockets', 'WebRTC', 'SSE', 'Spring Boot'] },
+  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Orchid ORM', 'Mongoose', 'IndexedDB'] },
+  { group: 'Tooling', items: ['Docker', 'Better Auth', 'Zod', 'TanStack Query', 'Zustand', 'Sentry', 'OpenAPI', 'Vercel', 'AWS', 'Linux'] },
+] as const

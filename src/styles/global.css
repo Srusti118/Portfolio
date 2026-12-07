@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-paper: #f7f3ec;
+  --color-card: #fffdf9;
+  --color-ink: #17141f;
+  --color-ink-2: #4a4556;
+  --color-ink-3: #7d7789;
+  --color-line: #e6dfd3;
+  --color-violet: #4b2bee;
+  --color-violet-soft: #e9e4ff;
+  --color-marker: #ffe66d;
+  --color-mint: #c9f2df;
+  --color-mint-ink: #0b6b4a;
+  --color-peach: #ffd9c2;
+  --color-peach-ink: #a3401a;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Highlighter-pen underline for a key word */
+.marker {
+  background: linear-gradient(transparent 58%, var(--color-marker) 58%, var(--color-marker) 92%, transparent 92%);
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Faint ruled-paper texture behind the hero */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    color-mix(in oklab, var(--color-line) 70%, transparent) 39px,
+    color-mix(in oklab, var(--color-line) 70%, transparent) 40px
+  );
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-[13px] text-ink-2;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium transition-all duration-300;
+  transition-timing-function: var(--ease-out-soft);
+}
+.btn-primary {
+  @apply bg-ink text-paper hover:bg-violet;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 8px 24px -10px rgba(23, 20, 31, 0.5);
+}
+.btn-ghost {
+  @apply border border-line bg-card text-ink hover:border-ink;
+}
+
+.card {
+  @apply rounded-[28px] border border-line bg-card;
+  box-shadow: 0 1px 2px rgba(23, 20, 31, 0.04), 0 12px 40px -24px rgba(23, 20, 31, 0.25);
+}
+
+/* Reveal on scroll (progressive: content is visible without JS) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+}
+.js [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+}
+.float { animation: float 6s ease-in-out infinite; }
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.25; }
+  30% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float { animation: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Project dialog */
+.project-dialog {
+  box-shadow: 0 40px 120px -40px rgba(23, 20, 31, 0.6);
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.35s var(--ease-out-soft), transform 0.35s var(--ease-out-soft),
+    overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.project-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .project-dialog[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+.project-dialog::backdrop {
+  background: rgba(23, 20, 31, 0);
+  backdrop-filter: blur(0);
+  transition: background 0.35s, backdrop-filter 0.35s, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.project-dialog[open]::backdrop {
+  background: rgba(23, 20, 31, 0.45);
+  backdrop-filter: blur(6px);
+}
+@starting-style {
+  .project-dialog[open]::backdrop {
+    background: rgba(23, 20, 31, 0);
+    backdrop-filter: blur(0);
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* Mockups are designed at ~600px wide; scale them down on narrow screens */
+@media (max-width: 640px) {
+  .mockup-fit {
+    zoom: 0.55;
+    height: 340px;
+  }
+}
