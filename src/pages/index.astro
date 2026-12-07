@@ -1,0 +1,431 @@
+---
+import Base from '@/layouts/Base.astro'
+import Icon from '@/components/Icon.astro'
+import Mockup from '@/components/Mockup.astro'
+import SectionHead from '@/components/SectionHead.astro'
+import { journey, moreBuilds, profile, projects, spi, stack } from '@/data/site'
+
+const toneBg = { violet: 'bg-violet-soft', mint: 'bg-mint', peach: 'bg-peach' } as const
+const toneInk = { violet: 'text-violet', mint: 'text-mint-ink', peach: 'text-peach-ink' } as const
+const nav = [
+  { href: '#work', label: 'Work' },
+  { href: '#journey', label: 'Journey' },
+  { href: '#stack', label: 'Stack' },
+]
+const spiMin = 8
+---
+
+<Base
+  title="Srusti Patel · Full-Stack Engineer"
+  description="Srusti Patel is a full-stack engineer from Ahmedabad building offline-first PWAs, end-to-end encrypted real-time apps and type-safe backends."
+>
+  <!-- Nav -->
+  <header class="fixed inset-x-0 top-3 z-50 px-3">
+    <nav
+      class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-line/80 bg-card/80 py-2 pr-2 pl-5 backdrop-blur-xl"
+      aria-label="Primary"
+    >
+      <a href="#top" class="font-display text-xl font-bold tracking-tight">
+        srusti<span class="text-violet">.</span>
+      </a>
+      <ul class="hidden items-center gap-1 text-[15px] text-ink-2 sm:flex">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} class="rounded-full px-4 py-2 transition-colors hover:bg-paper hover:text-ink">
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#contact" class="btn btn-primary !py-2.5 !text-sm">Say hi <span aria-hidden="true">👋</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative overflow-hidden px-5 pt-32 pb-20 sm:pt-36">
+      <div class="ruled pointer-events-none absolute inset-0 -z-10"></div>
+      <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+        <div data-reveal>
+          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-sm text-ink-2">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-mint-ink/60"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-mint-ink"></span>
+            </span>
+            {profile.status}
+          </p>
+          <h1
+            class="mt-7 font-display text-[clamp(2.6rem,5.4vw,4.4rem)] leading-[0.98] font-extrabold tracking-[-0.035em]"
+          >
+            Hi, I'm Srusti.<br />
+            I build apps that <span class="marker">don't break</span> when things go wrong.
+          </h1>
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-2">{profile.intro}</p>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#work" class="btn btn-primary">
+              See my work <Icon name="arrow-right" />
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener" class="btn btn-ghost">
+              <Icon name="github" /> GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener" class="btn btn-ghost">
+              <Icon name="linkedin" /> LinkedIn
+            </a>
+          </div>
+          <p class="mt-8 flex items-center gap-1.5 text-sm text-ink-3">
+            <Icon name="map-pin" class="size-4" />
+            {profile.location}
+          </p>
+        </div>
+
+        <!-- Hero collage -->
+        <div class="relative mx-auto h-[420px] w-full max-w-[440px]" data-reveal aria-hidden="true">
+          <div
+            class="float card absolute top-6 left-0 w-[88%] overflow-hidden !rounded-2xl !border-ink !bg-ink p-5 font-mono text-[12.5px] leading-relaxed text-white/80"
+            style="--r:-2deg"
+          >
+            <div class="mb-4 flex gap-1.5">
+              <span class="size-2.5 rounded-full bg-[#ff6b6b]"></span>
+              <span class="size-2.5 rounded-full bg-marker"></span>
+              <span class="size-2.5 rounded-full bg-[#4ade80]"></span>
+            </div>
+            <p class="text-white/40">$ git log --author=srusti --oneline</p>
+            <p class="mt-2"><span class="text-marker">a3f19c2</span> feat: compact offline queue</p>
+            <p><span class="text-marker">8be04d1</span> fix: remap temp ids in-flight</p>
+            <p><span class="text-marker">51c7a90</span> feat: ECDH key exchange</p>
+            <p><span class="text-marker">e02b6f4</span> feat: webrtc screen share</p>
+            <p><span class="text-marker">9d4410a</span> chore: sentry + migrations</p>
+            <p class="mt-2 text-white/40">$ <span class="animate-pulse">▍</span></p>
+          </div>
+          <div
+            class="float absolute right-0 bottom-16 w-auto min-w-48 rotate-3 bg-marker p-5 shadow-[0_18px_40px_-18px_rgba(23,20,31,.55)]"
+            style="--r:4deg; animation-delay:-2s"
+          >
+            <p class="font-display text-4xl leading-none font-extrabold">10/10 <span class="text-2xl">SPI</span></p>
+            <p class="mt-2 text-sm leading-snug whitespace-nowrap text-ink/75">#Rank_1 at LJ University</p>
+          </div>
+          <div
+            class="float card absolute bottom-0 left-6 flex items-center gap-3 !rounded-2xl px-4 py-3"
+            style="--r:-1deg; animation-delay:-4s"
+          >
+            <span class="grid size-9 place-items-center rounded-xl bg-peach text-lg">🚀</span>
+            <div class="text-sm leading-tight">
+              <p class="font-medium">HelioCoach</p>
+              <p class="text-ink-3">launched on Product Hunt</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="px-5 py-24">
+      <div class="mx-auto max-w-6xl">
+        <SectionHead eyebrow="Selected work" title="Things I've" mark="shipped" sub="Three projects, each built around one hard problem." />
+
+        <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {
+            projects.map((p, i) => (
+              <button
+                type="button"
+                data-open={`dlg-${p.id}`}
+                aria-haspopup="dialog"
+                class="group card flex cursor-pointer flex-col overflow-hidden !rounded-3xl text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,20,31,.45)]"
+                data-reveal
+              >
+                <div class={`${toneBg[p.tone]} relative h-[220px] overflow-hidden p-4`}>
+                  <div class="pointer-events-none h-[340px] origin-top-left" style="zoom:.6" aria-hidden="true">
+                    <Mockup kind={p.id} />
+                  </div>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <p class={`font-mono text-[11px] tracking-wider uppercase ${toneInk[p.tone]}`}>
+                    0{i + 1} · {p.kicker}
+                  </p>
+                  <h3 class="mt-2 font-display text-2xl font-extrabold tracking-tight">{p.name}</h3>
+                  <p class="mt-2 text-[15px] leading-snug text-ink-2">{p.line}</p>
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {p.stack.slice(0, 3).map((s) => (
+                      <span class="chip !px-2.5 !py-0.5 !text-[12px]">{s}</span>
+                    ))}
+                    {p.stack.length > 3 && <span class="chip !px-2.5 !py-0.5 !text-[12px]">+{p.stack.length - 3}</span>}
+                  </div>
+                  <p class="mt-auto flex items-center gap-1.5 pt-5 text-sm font-medium text-ink transition-colors group-hover:text-violet">
+                    Read the details <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+                  </p>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Project detail dialogs -->
+        {
+          projects.map((p, i) => (
+            <dialog
+              id={`dlg-${p.id}`}
+              aria-labelledby={`dlg-${p.id}-title`}
+              class="project-dialog m-auto w-[min(760px,calc(100vw-1.5rem))] max-h-[88vh] overflow-hidden rounded-[28px] border border-line bg-card p-0 text-ink"
+            >
+              <button
+                type="button"
+                data-close
+                aria-label="Close"
+                class="absolute top-4 right-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-card/90 text-ink shadow-sm backdrop-blur transition-colors hover:bg-ink hover:text-paper"
+              >
+                <Icon name="x" class="size-5" />
+              </button>
+              <div class="max-h-[88vh] overflow-y-auto overscroll-contain">
+                <div class={`${toneBg[p.tone]} relative p-5 sm:p-8`}>
+                  <div class="mockup-fit h-[340px]">
+                    <Mockup kind={p.id} />
+                  </div>
+                </div>
+                <div class="p-6 sm:p-10">
+                  <p class={`font-mono text-xs tracking-wider uppercase ${toneInk[p.tone]}`}>
+                    0{i + 1} · {p.kicker}
+                  </p>
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+                    <h3 id={`dlg-${p.id}-title`} class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+                      {p.name}
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                      {p.live && (
+                        <a href={p.live} target="_blank" rel="noopener" class="btn btn-primary !py-2.5">
+                          Live demo <Icon name="arrow-up-right" />
+                        </a>
+                      )}
+                      {p.code && (
+                        <a href={p.code} target="_blank" rel="noopener" class="btn btn-ghost !py-2.5">
+                          <Icon name="github" /> Code
+                        </a>
+                      )}
+                      {!p.live && !p.code && (
+                        <span class="chip !py-2">
+                          <Icon name="lock" class="mr-1.5 size-3.5" /> Private repo, happy to walk through it
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <p class="mt-3 text-xl leading-snug font-medium">{p.line}</p>
+                  <p class="mt-4 leading-relaxed text-ink-2">{p.summary}</p>
+
+                  <h4 class="mt-8 font-mono text-xs tracking-wider text-ink-3 uppercase">How it works</h4>
+                  <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+                    {p.points.map((pt) => (
+                      <li class="rounded-2xl bg-paper p-4">
+                        <p class="font-semibold">{pt.title}</p>
+                        <p class="mt-1.5 text-[14px] leading-relaxed text-ink-2">{pt.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h4 class="mt-8 font-mono text-xs tracking-wider text-ink-3 uppercase">Built with</h4>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    {p.stack.map((s) => (
+                      <span class="chip">{s}</span>
+                    ))}
+                  </div>
+
+                </div>
+              </div>
+            </dialog>
+          ))
+        }
+
+        <!-- More builds -->
+        <div class="mt-16" data-reveal>
+          <h3 class="font-display text-2xl font-bold tracking-tight">More from the workbench</h3>
+          <div class="mt-6 grid gap-4 md:grid-cols-3">
+            {
+              moreBuilds.map((b) => (
+                <a
+                  href={b.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="group card flex flex-col !rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div class="flex items-start justify-between">
+                    <p class="font-display text-xl font-bold">{b.name}</p>
+                    <Icon
+                      name="arrow-up-right"
+                      class="size-5 text-ink-3 transition-colors group-hover:text-violet"
+                    />
+                  </div>
+                  <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{b.body}</p>
+                  <p class="mt-auto pt-5 font-mono text-xs text-ink-3">{b.stack}</p>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section id="journey" class="px-5 py-24">
+      <div class="mx-auto max-w-6xl">
+        <SectionHead eyebrow="Journey" title="How I got" mark="here" sub="From olympiad prep to production releases." />
+
+        <ol class="relative mt-14 space-y-6 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-line md:before:left-[183px]">
+          {
+            journey.map((j, i) => (
+              <li class="relative grid gap-4 pl-8 md:grid-cols-[160px_1fr] md:gap-12 md:pl-0" data-reveal>
+                <span
+                  class={`absolute top-2.5 left-0 size-[15px] rounded-full border-[3px] border-paper md:left-[176px] ${i === 0 ? 'bg-violet' : 'bg-ink-3'}`}
+                />
+                <p class="pt-1 font-mono text-sm text-ink-3 md:text-right">{j.when}</p>
+                <div class="card !rounded-3xl p-6 sm:p-8 md:ml-6">
+                  <div class="flex flex-wrap items-start justify-between gap-6">
+                    <div class="max-w-2xl">
+                      <h3 class="font-display text-2xl font-bold tracking-tight">{j.title}</h3>
+                      <p class="mt-1 font-medium text-violet">{j.org}</p>
+                      <p class="mt-4 leading-relaxed text-ink-2">{j.body}</p>
+                    </div>
+                    {i === 1 && (
+                      <figure class="rounded-2xl bg-paper p-4" aria-label="SPI by semester: 9.50, 8.89, 9.75, 10.00">
+                        <figcaption class="font-mono text-[11px] tracking-wider text-ink-3 uppercase">SPI by semester</figcaption>
+                        <div class="mt-3 flex h-24 items-end gap-3">
+                          {spi.map((s, k) => (
+                            <div class="flex flex-col items-center gap-1.5">
+                              <span class="font-mono text-[11px] text-ink-2">{s.value.toFixed(2)}</span>
+                              <span
+                                class={`w-7 rounded-t-md ${k === spi.length - 1 ? 'bg-violet' : 'bg-violet/25'}`}
+                                style={`height:${((s.value - spiMin) / (10 - spiMin)) * 64 + 8}px`}
+                              />
+                              <span class="font-mono text-[11px] text-ink-3">{s.sem}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </figure>
+                    )}
+                  </div>
+                  <ul class="mt-5 space-y-2">
+                    {j.bullets.map((b) => (
+                      <li class="flex gap-3 text-[15px] leading-relaxed text-ink-2">
+                        <span class="mt-[9px] h-px w-3 shrink-0 bg-ink-3" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="mt-5 flex flex-wrap gap-1.5">
+                    {j.tags.map((t) => (
+                      <span class="chip !bg-paper">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="px-5 py-24">
+      <div class="mx-auto max-w-6xl">
+        <SectionHead eyebrow="Stack" title="Tools I" mark="reach for" sub="TypeScript first. Strict types, validated boundaries." />
+        <div class="card mt-14 divide-y divide-line !rounded-3xl" data-reveal>
+          {
+            stack.map((g) => (
+              <div class="grid gap-3 px-6 py-6 sm:px-8 md:grid-cols-[220px_1fr] md:items-center">
+                <p class="font-display text-lg font-bold">{g.group}</p>
+                <div class="flex flex-wrap gap-2">
+                  {g.items.map((it) => (
+                    <span class="chip !bg-paper !text-[14px] transition-colors hover:!border-violet hover:!text-violet">{it}</span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="px-5 pt-12 pb-10">
+      <div
+        class="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-ink px-7 py-16 text-paper sm:px-14 sm:py-20"
+        data-reveal
+      >
+        <div class="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-violet/50 blur-3xl"></div>
+        <div class="relative max-w-3xl">
+          <p class="font-mono text-xs tracking-wider text-marker uppercase">Contact</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.03em]">
+            Got a hard problem? Let's talk.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">
+            I'm looking for SWE internships and full-stack roles. The fastest way to reach me is email.
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${profile.email}`} class="btn bg-marker text-ink hover:bg-white">
+              <Icon name="mail" /> {profile.email}
+            </a>
+            <button
+              type="button"
+              id="copy-email"
+              data-email={profile.email}
+              class="btn border border-white/20 text-paper hover:border-white/60"
+            >
+              <span data-icon="copy"><Icon name="copy" /></span>
+              <span data-icon="check" hidden><Icon name="check" /></span>
+              <span data-label>Copy email</span>
+            </button>
+          </div>
+          <div class="mt-12 flex flex-wrap gap-6 text-paper/70">
+            <a href={profile.github} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-paper">
+              <Icon name="github" /> github.com/Srusti118
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-paper">
+              <Icon name="linkedin" /> LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+      <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 pt-8 text-sm text-ink-3">
+        <p>© {new Date().getFullYear()} {profile.fullName}</p>
+        <p>Built with Astro & Tailwind · Ahmedabad</p>
+      </footer>
+    </section>
+  </main>
+</Base>
+
+<script>
+  // Project dialogs: open from card, close via button, backdrop click or Esc (native)
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((trigger) => {
+    const dlg = document.getElementById(trigger.dataset['open'] ?? '') as HTMLDialogElement | null
+    if (!dlg) return
+    trigger.addEventListener('click', () => {
+      dlg.showModal()
+      dlg.querySelector<HTMLElement>('.overflow-y-auto')?.scrollTo(0, 0)
+    })
+    dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close())
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close()
+    })
+  })
+
+  const btn = document.querySelector<HTMLButtonElement>('#copy-email')
+  btn?.addEventListener('click', async () => {
+    const email = btn.dataset['email'] ?? ''
+    const label = btn.querySelector<HTMLElement>('[data-label]')
+    const copyIcon = btn.querySelector<HTMLElement>('[data-icon="copy"]')
+    const checkIcon = btn.querySelector<HTMLElement>('[data-icon="check"]')
+    try {
+      await navigator.clipboard.writeText(email)
+      if (label) label.textContent = 'Copied!'
+      if (copyIcon) copyIcon.hidden = true
+      if (checkIcon) checkIcon.hidden = false
+      setTimeout(() => {
+        if (label) label.textContent = 'Copy email'
+        if (copyIcon) copyIcon.hidden = false
+        if (checkIcon) checkIcon.hidden = true
+      }, 2000)
+    } catch {
+      window.location.href = `mailto:${email}`
+    }
+  })
+</script>
