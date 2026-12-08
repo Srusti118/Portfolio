@@ -287,7 +287,7 @@ const spiMin = 8
                 class="group card flex cursor-pointer flex-col overflow-hidden !rounded-3xl text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,20,31,.45)]"
                 data-reveal={String((i % 3) + 1)}
               >
-                <div class={`${toneBg[p.tone]} relative h-[205px] overflow-hidden px-3.5 pt-3.5 pb-0`}>
+                <div class={`${toneBg[p.tone]} relative h-[230px] overflow-hidden px-3.5 pt-3.5 pb-0 lg:h-[245px]`}>
                   {p.cardImage || p.image ? (
                     <img
                       src={p.cardImage ?? p.image}
@@ -301,30 +301,31 @@ const spiMin = 8
                     </div>
                   )}
                 </div>
-                <div class="flex flex-1 flex-col p-5">
+                <div class="flex flex-1 flex-col p-6">
                   <p class={`font-mono text-[11px] tracking-wider uppercase ${toneInk[p.tone]}`}>
                     0{i + 1} · {p.kicker}
                   </p>
-                  <div class="mt-2 flex items-center gap-2.5">
+                  <div class="mt-2.5 flex items-center gap-3">
                     <img
                       src={p.logo}
                       alt={`${p.name} logo`}
-                      class="h-8 w-auto shrink-0 rounded-lg bg-white p-1 object-contain shadow-xs ring-1 ring-line"
+                      class="h-9 w-auto shrink-0 rounded-xl bg-white p-1 object-contain shadow-xs ring-1 ring-line"
                     />
                     <h3 class="font-display text-2xl font-extrabold tracking-tight">{p.name}</h3>
                   </div>
-                  <p class="mt-2 text-[14.5px] leading-snug text-ink-2">{p.line}</p>
-                  <div class="mt-3.5 flex flex-wrap gap-1.5">
-                    {p.stack.slice(0, 3).map((s) => (
+                  <p class="mt-2.5 text-[15px] leading-snug font-medium text-ink">{p.line}</p>
+                  <p class="mt-2 text-[14px] leading-relaxed text-ink-2">{p.summary}</p>
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {p.stack.slice(0, 4).map((s) => (
                       <span class="rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[11px] text-ink-2">{s}</span>
                     ))}
-                    {p.stack.length > 3 && (
+                    {p.stack.length > 4 && (
                       <span class="rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[11px] text-ink-3">
-                        +{p.stack.length - 3}
+                        +{p.stack.length - 4}
                       </span>
                     )}
                   </div>
-                  <p class="mt-auto flex items-center gap-1.5 pt-4 text-sm font-medium text-ink transition-colors group-hover:text-violet">
+                  <p class="mt-auto flex items-center gap-1.5 pt-5 text-sm font-medium text-ink transition-colors group-hover:text-violet">
                     Read the details <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
                   </p>
                 </div>
