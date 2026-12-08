@@ -3,7 +3,7 @@ import Base from '@/layouts/Base.astro'
 import Icon from '@/components/Icon.astro'
 import Mockup from '@/components/Mockup.astro'
 import SectionHead from '@/components/SectionHead.astro'
-import { journey, moreBuilds, profile, projects, spi, stack } from '@/data/site'
+import { community, journey, moreBuilds, profile, projects, resume, spi, stack } from '@/data/site'
 
 const toneBg = { violet: 'bg-violet-soft', mint: 'bg-mint', peach: 'bg-peach' } as const
 const toneInk = { violet: 'text-violet', mint: 'text-mint-ink', peach: 'text-peach-ink' } as const
@@ -22,13 +22,22 @@ const spiMin = 8
   <!-- Nav -->
   <header class="fixed inset-x-0 top-3 z-50 px-3">
     <nav
-      class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-line/80 bg-card/80 py-2 pr-2 pl-5 backdrop-blur-xl"
+      class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-line/80 bg-card/85 py-1.5 pr-2 pl-2.5 shadow-[0_8px_30px_-18px_rgba(23,20,31,0.3)] backdrop-blur-xl"
       aria-label="Primary"
     >
-      <a href="#top" class="font-display text-xl font-bold tracking-tight">
-        srusti<span class="text-violet">.</span>
+      <a href="#top" class="group flex items-center gap-2.5 rounded-full pr-2">
+        <img
+          src="/images/srusti-avatar.png"
+          alt="Srusti Patel"
+          width="34"
+          height="34"
+          class="size-8.5 rounded-full object-cover ring-2 ring-marker transition-transform duration-300 group-hover:scale-105"
+        />
+        <span class="font-display text-xl font-bold tracking-tight">
+          srusti<span class="text-violet">.</span>
+        </span>
       </a>
-      <ul class="hidden items-center gap-1 text-[15px] text-ink-2 sm:flex">
+      <ul class="hidden items-center gap-1 text-[15px] text-ink-2 md:flex">
         {
           nav.map((n) => (
             <li>
@@ -38,18 +47,79 @@ const spiMin = 8
             </li>
           ))
         }
+        <li>
+          <button
+            type="button"
+            data-open="dlg-resume"
+            aria-haspopup="dialog"
+            class="cursor-pointer rounded-full px-4 py-2 transition-colors hover:bg-paper hover:text-ink"
+          >
+            Resume
+          </button>
+        </li>
       </ul>
-      <a href="#contact" class="btn btn-primary !py-2.5 !text-sm">Say hi <span aria-hidden="true">👋</span></a>
+      <div class="flex items-center gap-1.5">
+        <a href="#contact" class="btn btn-primary !px-4 !py-2 !text-sm sm:!px-5 sm:!py-2.5">
+          Say hi <span aria-hidden="true">👋</span>
+        </a>
+        <button
+          type="button"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="grid size-9.5 cursor-pointer place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-ink md:hidden"
+        >
+          <span data-menu-open><Icon name="menu" class="size-4.5" /></span>
+          <span data-menu-close hidden><Icon name="x" class="size-4.5" /></span>
+        </button>
+      </div>
     </nav>
+
+    <!-- Mobile nav drawer -->
+    <div
+      id="mobile-menu"
+      hidden
+      class="mx-auto mt-2 max-w-5xl rounded-3xl border border-line bg-card/95 p-3 shadow-[0_20px_50px_-20px_rgba(23,20,31,0.35)] backdrop-blur-xl md:hidden"
+    >
+      <ul class="grid grid-cols-2 gap-1.5 text-sm font-medium text-ink">
+        {
+          nav.map((n) => (
+            <li>
+              <a
+                href={n.href}
+                data-mobile-link
+                class="flex items-center justify-between rounded-2xl bg-paper/70 px-4 py-3 transition-colors hover:bg-marker/60"
+              >
+                {n.label}
+                <Icon name="arrow-up-right" class="size-3.5 text-ink-3" />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <button
+            type="button"
+            data-open="dlg-resume"
+            data-mobile-link
+            aria-haspopup="dialog"
+            class="flex w-full cursor-pointer items-center justify-between rounded-2xl bg-paper/70 px-4 py-3 text-left transition-colors hover:bg-marker/60"
+          >
+            Resume
+            <Icon name="file-text" class="size-3.5 text-ink-3" />
+          </button>
+        </li>
+      </ul>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="overflow-x-clip">
     <!-- Hero -->
-    <section class="relative overflow-hidden px-5 pt-32 pb-20 sm:pt-36">
+    <section class="relative overflow-hidden px-5 pt-24 pb-6 sm:pt-28 sm:pb-8">
       <div class="ruled pointer-events-none absolute inset-0 -z-10"></div>
-      <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
         <div data-reveal>
-          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-sm text-ink-2">
+          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs text-ink-2 sm:text-sm">
             <span class="relative flex size-2">
               <span class="absolute inline-flex size-full animate-ping rounded-full bg-mint-ink/60"></span>
               <span class="relative inline-flex size-2 rounded-full bg-mint-ink"></span>
@@ -57,13 +127,13 @@ const spiMin = 8
             {profile.status}
           </p>
           <h1
-            class="mt-7 font-display text-[clamp(2.6rem,5.4vw,4.4rem)] leading-[0.98] font-extrabold tracking-[-0.035em]"
+            class="mt-5 font-display text-[clamp(2.35rem,5.2vw,4.25rem)] leading-[0.98] font-extrabold tracking-[-0.035em]"
           >
             Hi, I'm Srusti.<br />
-            I build apps that <span class="marker">don't break</span> when things go wrong.
+            I engineer <span class="marker">fast, reliable</span> software end to end.
           </h1>
-          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-2">{profile.intro}</p>
-          <div class="mt-9 flex flex-wrap items-center gap-3">
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">{profile.intro}</p>
+          <div class="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a href="#work" class="btn btn-primary">
               See my work <Icon name="arrow-right" />
             </a>
@@ -74,59 +144,53 @@ const spiMin = 8
               <Icon name="linkedin" /> LinkedIn
             </a>
           </div>
-          <p class="mt-8 flex items-center gap-1.5 text-sm text-ink-3">
+          <p class="mt-6 flex items-center gap-1.5 text-sm text-ink-3">
             <Icon name="map-pin" class="size-4" />
             {profile.location}
           </p>
         </div>
 
-        <!-- Hero collage -->
-        <div class="relative mx-auto h-[420px] w-full max-w-[440px]" data-reveal aria-hidden="true">
-          <div
-            class="float card absolute top-6 left-0 w-[88%] overflow-hidden !rounded-2xl !border-ink !bg-ink p-5 font-mono text-[12.5px] leading-relaxed text-white/80"
-            style="--r:-2deg"
-          >
-            <div class="mb-4 flex gap-1.5">
-              <span class="size-2.5 rounded-full bg-[#ff6b6b]"></span>
-              <span class="size-2.5 rounded-full bg-marker"></span>
-              <span class="size-2.5 rounded-full bg-[#4ade80]"></span>
-            </div>
-            <p class="text-white/40">$ git log --author=srusti --oneline</p>
-            <p class="mt-2"><span class="text-marker">a3f19c2</span> feat: compact offline queue</p>
-            <p><span class="text-marker">8be04d1</span> fix: remap temp ids in-flight</p>
-            <p><span class="text-marker">51c7a90</span> feat: ECDH key exchange</p>
-            <p><span class="text-marker">e02b6f4</span> feat: webrtc screen share</p>
-            <p><span class="text-marker">9d4410a</span> chore: sentry + migrations</p>
-            <p class="mt-2 text-white/40">$ <span class="animate-pulse">▍</span></p>
+        <!-- Hero portrait -->
+        <div class="relative mx-auto w-full max-w-[380px] sm:max-w-[400px]" data-reveal="1">
+          <div class="pointer-events-none absolute -inset-4 -z-10 rounded-[40px] bg-marker/70 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[32px] border border-line bg-card p-2 shadow-[0_24px_60px_-28px_rgba(23,20,31,0.35)]">
+            <img
+              src="/images/srusti-hero.jpg"
+              alt="Srusti Patel speaking with a microphone at a tech workshop"
+              width="1000"
+              height="1220"
+              class="aspect-[5/6] w-full rounded-[24px] object-cover object-[50%_12%]"
+            />
           </div>
           <div
-            class="float absolute right-0 bottom-16 w-auto min-w-48 rotate-3 bg-marker p-5 shadow-[0_18px_40px_-18px_rgba(23,20,31,.55)]"
-            style="--r:4deg; animation-delay:-2s"
+            class="float absolute -top-3 -right-2 rounded-2xl border border-line/80 bg-marker px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(23,20,31,.35)] sm:-right-5 sm:px-5 sm:py-3.5"
+            style="--r:3deg; animation-delay:-2s"
           >
-            <p class="font-display text-4xl leading-none font-extrabold">10/10 <span class="text-2xl">SPI</span></p>
-            <p class="mt-2 text-sm leading-snug whitespace-nowrap text-ink/75">#Rank_1 at LJ University</p>
+            <p class="font-display text-2xl leading-none font-extrabold sm:text-3xl">10/10 <span class="text-lg sm:text-xl">SPI</span></p>
+            <p class="mt-1 text-xs leading-snug whitespace-nowrap text-ink/80">#Rank_1 at LJ University</p>
           </div>
           <div
-            class="float card absolute bottom-0 left-6 flex items-center gap-3 !rounded-2xl px-4 py-3"
-            style="--r:-1deg; animation-delay:-4s"
+            class="float card absolute -bottom-3 -left-2 flex items-center gap-3 !rounded-2xl px-3.5 py-2.5 sm:-left-5 sm:px-4 sm:py-3"
+            style="--r:-2deg; animation-delay:-4s"
           >
-            <span class="grid size-9 place-items-center rounded-xl bg-peach text-lg">🚀</span>
-            <div class="text-sm leading-tight">
-              <p class="font-medium">HelioCoach</p>
-              <p class="text-ink-3">launched on Product Hunt</p>
+            <span class="grid size-8 place-items-center rounded-xl bg-marker text-ink sm:size-9">
+              <Icon name="users" class="size-4" />
+            </span>
+            <div class="text-xs leading-tight sm:text-sm">
+              <p class="font-semibold text-ink">Co-Founder · BinaryBrains</p>
+              <p class="text-ink-3">1,200+ student developers</p>
             </div>
           </div>
         </div>
       </div>
-
     </section>
 
     <!-- Work -->
-    <section id="work" class="px-5 py-24">
+    <section id="work" class="px-5 py-7 sm:py-9">
       <div class="mx-auto max-w-6xl">
         <SectionHead eyebrow="Selected work" title="Things I've" mark="shipped" sub="Three projects, each built around one hard problem." />
 
-        <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-6 grid gap-5 sm:mt-7 md:grid-cols-2 lg:grid-cols-3">
           {
             projects.map((p, i) => (
               <button
@@ -134,10 +198,10 @@ const spiMin = 8
                 data-open={`dlg-${p.id}`}
                 aria-haspopup="dialog"
                 class="group card flex cursor-pointer flex-col overflow-hidden !rounded-3xl text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,20,31,.45)]"
-                data-reveal
+                data-reveal={String((i % 3) + 1)}
               >
                 <div class={`${toneBg[p.tone]} relative h-[220px] overflow-hidden p-4`}>
-                  <div class="pointer-events-none h-[340px] origin-top-left" style="zoom:.6" aria-hidden="true">
+                  <div class="pointer-events-none h-[340px] origin-top-left transition-transform duration-500 group-hover:scale-[1.02]" style="zoom:.6" aria-hidden="true">
                     <Mockup kind={p.id} />
                   </div>
                 </div>
@@ -189,28 +253,23 @@ const spiMin = 8
                     0{i + 1} · {p.kicker}
                   </p>
                   <div class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-                    <h3 id={`dlg-${p.id}-title`} class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+                    <h3 id={`dlg-${p.id}-title`} class="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
                       {p.name}
                     </h3>
                     <div class="flex flex-wrap gap-2">
-                      {p.live && (
-                        <a href={p.live} target="_blank" rel="noopener" class="btn btn-primary !py-2.5">
-                          Live demo <Icon name="arrow-up-right" />
-                        </a>
-                      )}
                       {p.code && (
-                        <a href={p.code} target="_blank" rel="noopener" class="btn btn-ghost !py-2.5">
-                          <Icon name="github" /> Code
+                        <a href={p.code} target="_blank" rel="noopener" class="btn btn-primary !py-2.5">
+                          <Icon name="github" /> GitHub Repo
                         </a>
                       )}
-                      {!p.live && !p.code && (
+                      {!p.code && (
                         <span class="chip !py-2">
                           <Icon name="lock" class="mr-1.5 size-3.5" /> Private repo, happy to walk through it
                         </span>
                       )}
                     </div>
                   </div>
-                  <p class="mt-3 text-xl leading-snug font-medium">{p.line}</p>
+                  <p class="mt-3 text-lg leading-snug font-medium sm:text-xl">{p.line}</p>
                   <p class="mt-4 leading-relaxed text-ink-2">{p.summary}</p>
 
                   <h4 class="mt-8 font-mono text-xs tracking-wider text-ink-3 uppercase">How it works</h4>
@@ -229,35 +288,71 @@ const spiMin = 8
                       <span class="chip">{s}</span>
                     ))}
                   </div>
-
                 </div>
               </div>
             </dialog>
           ))
         }
 
-        <!-- More builds -->
-        <div class="mt-16" data-reveal>
-          <h3 class="font-display text-2xl font-bold tracking-tight">More from the workbench</h3>
-          <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <!-- More builds: horizontal scrollable panel -->
+        <div class="mt-8 sm:mt-9" data-reveal>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-2xl font-bold tracking-tight">More from the workbench</h3>
+              <p class="mt-1 text-sm text-ink-3">Swipe or scroll across builds, including collaborative team work.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="wb-prev"
+                aria-label="Scroll builds left"
+                class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-ink"
+              >
+                <Icon name="chevron-left" class="size-4" />
+              </button>
+              <button
+                type="button"
+                id="wb-next"
+                aria-label="Scroll builds right"
+                class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-ink"
+              >
+                <Icon name="chevron-right" class="size-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="wb-rail"
+            class="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-3 sm:mx-0 sm:px-0"
+          >
             {
               moreBuilds.map((b) => (
-                <a
-                  href={b.href}
-                  target="_blank"
-                  rel="noopener"
-                  class="group card flex flex-col !rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <div class="flex items-start justify-between">
-                    <p class="font-display text-xl font-bold">{b.name}</p>
-                    <Icon
-                      name="arrow-up-right"
-                      class="size-5 text-ink-3 transition-colors group-hover:text-violet"
-                    />
+                <article class="group card flex w-[80vw] max-w-[330px] shrink-0 snap-start flex-col !rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 sm:w-[340px]">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <a href={b.href} target="_blank" rel="noopener" class="font-display text-xl font-bold transition-colors hover:text-violet">
+                        {b.name}
+                      </a>
+                      {b.badge && (
+                        <span class="inline-flex items-center gap-1 rounded-full bg-marker px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
+                          <Icon name="users" class="size-3" />
+                          {b.badge}
+                        </span>
+                      )}
+                    </div>
+                    <a
+                      href={b.href}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${b.name} GitHub repository`}
+                      class="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink-2 transition-colors hover:border-ink hover:text-ink"
+                    >
+                      <Icon name="github" class="size-4" />
+                    </a>
                   </div>
-                  <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{b.body}</p>
+                  <p class="mt-2.5 text-[15px] leading-relaxed text-ink-2">{b.body}</p>
                   <p class="mt-auto pt-5 font-mono text-xs text-ink-3">{b.stack}</p>
-                </a>
+                </article>
               ))
             }
           </div>
@@ -266,14 +361,19 @@ const spiMin = 8
     </section>
 
     <!-- Journey -->
-    <section id="journey" class="px-5 py-24">
+    <section id="journey" class="px-5 py-7 sm:py-9">
       <div class="mx-auto max-w-6xl">
-        <SectionHead eyebrow="Journey" title="How I got" mark="here" sub="From olympiad prep to production releases." />
+        <SectionHead
+          eyebrow="Experience & Education"
+          title="My"
+          mark="journey"
+          sub="From competitive math to shipping production software and growing student dev communities."
+        />
 
-        <ol class="relative mt-14 space-y-6 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-line md:before:left-[183px]">
+        <ol class="relative mt-6 space-y-4 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-line sm:mt-7 md:before:left-[183px]">
           {
             journey.map((j, i) => (
-              <li class="relative grid gap-4 pl-8 md:grid-cols-[160px_1fr] md:gap-12 md:pl-0" data-reveal>
+              <li class="relative grid gap-4 pl-8 md:grid-cols-[160px_1fr] md:gap-12 md:pl-0" data-reveal={String((i % 3) + 1)}>
                 <span
                   class={`absolute top-2.5 left-0 size-[15px] rounded-full border-[3px] border-paper md:left-[176px] ${i === 0 ? 'bg-violet' : 'bg-ink-3'}`}
                 />
@@ -293,7 +393,7 @@ const spiMin = 8
                             <div class="flex flex-col items-center gap-1.5">
                               <span class="font-mono text-[11px] text-ink-2">{s.value.toFixed(2)}</span>
                               <span
-                                class={`w-7 rounded-t-md ${k === spi.length - 1 ? 'bg-violet' : 'bg-violet/25'}`}
+                                class={`w-7 rounded-t-md ${k === spi.length - 1 ? 'bg-marker-ink' : 'border border-marker-ink/20 border-b-0 bg-marker'}`}
                                 style={`height:${((s.value - spiMin) / (10 - spiMin)) * 64 + 8}px`}
                               />
                               <span class="font-mono text-[11px] text-ink-3">{s.sem}</span>
@@ -321,17 +421,80 @@ const spiMin = 8
             ))
           }
         </ol>
+
+        <!-- Community & Events with background photos -->
+        <div class="mt-8 sm:mt-9" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-mono text-xs tracking-wider text-violet uppercase">Beyond the code</p>
+              <h3 class="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                Workshops, meetups & <span class="marker">community</span>
+              </h3>
+            </div>
+            <p class="text-sm text-ink-3">BinaryBrains AI sessions & JUG Ahmedabad</p>
+          </div>
+
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            {
+              community.map((c, idx) => (
+                <article
+                  class="group card relative overflow-hidden !rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 sm:p-8"
+                  data-reveal={String(idx + 1)}
+                >
+                  <img
+                    src={c.image}
+                    alt={c.imageAlt}
+                    loading="lazy"
+                    class={`pointer-events-none absolute inset-0 size-full object-cover ${c.imagePosition} opacity-[0.38] transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-[0.50]`}
+                  />
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/95 via-card/72 to-card/45"
+                    aria-hidden="true"
+                  />
+                  <div class="relative z-10 flex h-full flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="rounded-full bg-marker/95 px-3 py-1 font-mono text-[11px] font-medium text-ink shadow-xs">
+                        {c.when}
+                      </span>
+                      <span class="rounded-full bg-card/85 px-2.5 py-0.5 font-mono text-xs text-ink backdrop-blur-xs">{c.role}</span>
+                    </div>
+                    <h4 class="mt-4 font-display text-2xl font-extrabold tracking-tight drop-shadow-[0_1px_8px_rgba(255,253,249,0.9)] sm:text-3xl">{c.name}</h4>
+                    <p class="mt-3 text-[15px] leading-relaxed font-medium text-ink/90">{c.summary}</p>
+                    <ul class="mt-4 space-y-2 rounded-2xl bg-card/70 p-3.5 backdrop-blur-[2px]">
+                      {c.highlights.map((h) => (
+                        <li class="flex gap-2.5 text-sm leading-relaxed text-ink">
+                          <span class="mt-[9px] h-px w-3 shrink-0 bg-violet" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                      {c.tags.map((t) => (
+                        <span class="chip !bg-card/90 backdrop-blur-xs">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Stack -->
-    <section id="stack" class="px-5 py-24">
+    <section id="stack" class="px-5 py-7 sm:py-9">
       <div class="mx-auto max-w-6xl">
-        <SectionHead eyebrow="Stack" title="Tools I" mark="reach for" sub="TypeScript first. Strict types, validated boundaries." />
-        <div class="card mt-14 divide-y divide-line !rounded-3xl" data-reveal>
+        <SectionHead
+          eyebrow="Tech Stack"
+          title="What I"
+          mark="build with"
+          sub="Full-stack technologies, databases, and AI developer workflows I use to ship production software."
+        />
+        <div class="card mt-6 divide-y divide-line !rounded-3xl sm:mt-7" data-reveal>
           {
             stack.map((g) => (
-              <div class="grid gap-3 px-6 py-6 sm:px-8 md:grid-cols-[220px_1fr] md:items-center">
+              <div class="grid gap-3 px-6 py-5 sm:px-8 sm:py-6 md:grid-cols-[220px_1fr] md:items-center">
                 <p class="font-display text-lg font-bold">{g.group}</p>
                 <div class="flex flex-wrap gap-2">
                   {g.items.map((it) => (
@@ -346,54 +509,198 @@ const spiMin = 8
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="px-5 pt-12 pb-10">
+    <section id="contact" class="px-5 pt-6 pb-8 sm:pt-8 sm:pb-10">
       <div
-        class="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-ink px-7 py-16 text-paper sm:px-14 sm:py-20"
+        class="card relative mx-auto max-w-6xl overflow-hidden !rounded-[32px] px-6 py-9 text-ink sm:!rounded-[36px] sm:px-12 sm:py-12"
         data-reveal
       >
-        <div class="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-violet/50 blur-3xl"></div>
-        <div class="relative max-w-3xl">
-          <p class="font-mono text-xs tracking-wider text-marker uppercase">Contact</p>
-          <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.03em]">
-            Got a hard problem? Let's talk.
-          </h2>
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">
-            I'm looking for SWE internships and full-stack roles. The fastest way to reach me is email.
-          </p>
-          <div class="mt-10 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${profile.email}`} class="btn bg-marker text-ink hover:bg-white">
-              <Icon name="mail" /> {profile.email}
-            </a>
-            <button
-              type="button"
-              id="copy-email"
-              data-email={profile.email}
-              class="btn border border-white/20 text-paper hover:border-white/60"
-            >
-              <span data-icon="copy"><Icon name="copy" /></span>
-              <span data-icon="check" hidden><Icon name="check" /></span>
-              <span data-label>Copy email</span>
-            </button>
+        <div class="pointer-events-none absolute -top-28 -right-24 size-80 rounded-full bg-marker/75 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-28 -left-24 size-72 rounded-full bg-violet-soft/65 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative grid gap-8 lg:grid-cols-[1.25fr_0.95fr] lg:items-center lg:gap-10">
+          <div>
+            <p class="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 font-mono text-xs text-ink-2">
+              <span class="relative flex size-2">
+                <span class="absolute inline-flex size-full animate-ping rounded-full bg-mint-ink/60"></span>
+                <span class="relative inline-flex size-2 rounded-full bg-mint-ink"></span>
+              </span>
+              Open to SWE Internships & Full-Stack Roles
+            </p>
+            <h2 class="mt-4 font-display text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.02] font-extrabold tracking-[-0.03em]">
+              Let's build something <span class="marker">meaningful</span> together.
+            </h2>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
+              Looking for an engineer who owns features end to end — from schema design and type-safe APIs to polished UIs and AI-accelerated workflows? Reach out anytime.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <a href={`mailto:${profile.email}`} class="btn btn-primary">
+                <Icon name="mail" /> Email me
+              </a>
+              <button
+                type="button"
+                id="copy-email"
+                data-email={profile.email}
+                class="btn btn-ghost cursor-pointer"
+              >
+                <span data-icon="copy"><Icon name="copy" /></span>
+                <span data-icon="check" hidden><Icon name="check" /></span>
+                <span data-label>Copy email</span>
+              </button>
+              <button
+                type="button"
+                data-open="dlg-resume"
+                aria-haspopup="dialog"
+                class="btn btn-ghost cursor-pointer"
+              >
+                <Icon name="file-text" /> Resume
+              </button>
+            </div>
           </div>
-          <div class="mt-12 flex flex-wrap gap-6 text-paper/70">
-            <a href={profile.github} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-paper">
-              <Icon name="github" /> github.com/Srusti118
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-paper">
-              <Icon name="linkedin" /> LinkedIn
-            </a>
+
+          <div class="rounded-3xl border border-line bg-paper/85 p-5 sm:p-7">
+            <p class="font-mono text-[11px] tracking-wider text-ink-3 uppercase">Direct Details</p>
+            <dl class="mt-4 divide-y divide-line text-sm sm:text-[15px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0">
+                <dt class="text-ink-3">Email</dt>
+                <dd class="font-medium text-ink">
+                  <a href={`mailto:${profile.email}`} class="transition-colors hover:text-violet">{profile.email}</a>
+                </dd>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+                <dt class="text-ink-3">Phone</dt>
+                <dd class="font-medium text-ink">
+                  <a href={profile.phoneHref} class="transition-colors hover:text-violet">{profile.phone}</a>
+                </dd>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+                <dt class="text-ink-3">Location</dt>
+                <dd class="font-medium text-ink">{profile.location} · IST</dd>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 py-3 last:pb-0">
+                <dt class="text-ink-3">Focus</dt>
+                <dd class="font-medium text-ink">Full-Stack · Real-Time · AI Workflows</dd>
+              </div>
+            </dl>
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
+              <a href={profile.github} target="_blank" rel="noopener" class="chip transition-colors hover:border-ink hover:text-ink">
+                <Icon name="github" class="mr-1.5 size-3.5" /> github.com/Srusti118
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener" class="chip transition-colors hover:border-ink hover:text-ink">
+                <Icon name="linkedin" class="mr-1.5 size-3.5" /> LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       </div>
-      <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 pt-8 text-sm text-ink-3">
+
+      <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 pt-6 text-sm text-ink-3">
         <p>© {new Date().getFullYear()} {profile.fullName}</p>
-        <p>Built with Astro & Tailwind · Ahmedabad</p>
+        <div class="flex items-center gap-4">
+          <p>Built with Astro · Ahmedabad</p>
+          <a
+            href="#top"
+            class="inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-1 text-xs font-medium text-ink transition-colors hover:border-ink"
+          >
+            Top <Icon name="arrow-up" class="size-3" />
+          </a>
+        </div>
       </footer>
     </section>
   </main>
+
+  <!-- Resume modal dialog (opens when clicking Resume in navbar) -->
+  <dialog
+    id="dlg-resume"
+    aria-labelledby="dlg-resume-title"
+    class="project-dialog m-auto w-[min(920px,calc(100vw-1.5rem))] max-h-[90vh] overflow-hidden rounded-[28px] border border-line bg-card p-0 text-ink"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-7">
+      <div class="flex items-center gap-2.5">
+        <span class="grid size-9 place-items-center rounded-xl bg-marker text-ink">
+          <Icon name="file-text" class="size-4.5" />
+        </span>
+        <div class="leading-tight">
+          <h2 id="dlg-resume-title" class="font-display text-base font-bold">{resume.fileName}</h2>
+          <p class="font-mono text-[11px] text-ink-3">PDF · 2 pages</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href={resume.pdfUrl} target="_blank" rel="noopener" class="btn btn-primary !px-4 !py-2 !text-sm">
+          <Icon name="arrow-up-right" /> Open PDF
+        </a>
+        <a href={resume.pdfUrl} download={resume.fileName} class="btn btn-ghost !px-4 !py-2 !text-sm">
+          <Icon name="download" /> Download
+        </a>
+        <button
+          type="button"
+          data-close
+          aria-label="Close resume"
+          class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
+        >
+          <Icon name="x" class="size-4.5" />
+        </button>
+      </div>
+    </div>
+
+    <div class="max-h-[calc(90vh-4.5rem)] overflow-y-auto p-4 sm:p-6">
+      <iframe
+        src={`${resume.pdfUrl}#view=FitH`}
+        title="Srusti Deepak Patel Resume"
+        class="hidden h-[75vh] w-full rounded-2xl border border-line bg-white sm:block"
+      />
+      <div class="rounded-2xl bg-paper p-6 text-center sm:hidden">
+        <p class="text-sm text-ink-2">Tap Open PDF to view the full 2-page resume on mobile.</p>
+        <div class="mt-4 flex justify-center gap-2.5">
+          <a href={resume.pdfUrl} target="_blank" rel="noopener" class="btn btn-primary !py-2 !text-sm">
+            Open PDF
+          </a>
+          <a href={resume.pdfUrl} download={resume.fileName} class="btn btn-ghost !py-2 !text-sm">
+            Download
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </Base>
 
 <script>
+  // Mobile nav toggle
+  const menuToggle = document.querySelector<HTMLButtonElement>('#menu-toggle')
+  const mobileMenu = document.querySelector<HTMLElement>('#mobile-menu')
+  const menuOpenIcon = menuToggle?.querySelector<HTMLElement>('[data-menu-open]')
+  const menuCloseIcon = menuToggle?.querySelector<HTMLElement>('[data-menu-close]')
+
+  const setMenuOpen = (open: boolean): void => {
+    if (!menuToggle || !mobileMenu) return
+    mobileMenu.hidden = !open
+    menuToggle.setAttribute('aria-expanded', String(open))
+    if (menuOpenIcon) menuOpenIcon.hidden = open
+    if (menuCloseIcon) menuCloseIcon.hidden = !open
+  }
+
+  menuToggle?.addEventListener('click', () => {
+    setMenuOpen(mobileMenu?.hidden === true)
+  })
+
+  document.querySelectorAll<HTMLElement>('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false))
+  })
+
+  // Workbench horizontal scroll controls
+  const wbRail = document.querySelector<HTMLElement>('#wb-rail')
+  const wbPrev = document.querySelector<HTMLButtonElement>('#wb-prev')
+  const wbNext = document.querySelector<HTMLButtonElement>('#wb-next')
+
+  const scrollWorkbench = (dir: number): void => {
+    if (!wbRail) return
+    const step = Math.min(360, wbRail.clientWidth * 0.8)
+    wbRail.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
+
+  wbPrev?.addEventListener('click', () => scrollWorkbench(-1))
+  wbNext?.addEventListener('click', () => scrollWorkbench(1))
+
   // Project dialogs: open from card, close via button, backdrop click or Esc (native)
   document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((trigger) => {
     const dlg = document.getElementById(trigger.dataset['open'] ?? '') as HTMLDialogElement | null
@@ -408,6 +715,7 @@ const spiMin = 8
     })
   })
 
+  // Copy email
   const btn = document.querySelector<HTMLButtonElement>('#copy-email')
   btn?.addEventListener('click', async () => {
     const email = btn.dataset['email'] ?? ''

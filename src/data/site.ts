@@ -11,6 +11,8 @@ export const profile = {
   intro:
     'Computer Engineering student at LJIET who already shipped to production. I like the unglamorous parts: offline sync, end-to-end encryption, strict types and code that survives review.',
   email: 'patelsrusti455@gmail.com',
+  phone: '+91 7984376191',
+  phoneHref: 'tel:+917984376191',
   github: 'https://github.com/Srusti118',
   linkedin: 'https://www.linkedin.com/in/srusti-patel-b8302b333/',
 } as const
@@ -44,7 +46,6 @@ export const projects: readonly Project[] = [
       { title: 'Sessions that stick', body: 'Better Auth with 30-day partitioned cookies (works in WebViews) and a service-worker offline queue.' },
     ],
     stack: ['React', 'Node.js', 'Socket.IO', 'WebRTC', 'Web Crypto', 'MongoDB', 'Better Auth'],
-    live: 'https://yappy-eta.vercel.app',
     code: 'https://github.com/Srusti118/Yappy',
     tone: 'violet',
   },
@@ -61,7 +62,6 @@ export const projects: readonly Project[] = [
       { title: 'Hardened PWA shell', body: 'Network-first navigation, lazy-chunk recovery, Safari offline detection, VAPID push reminders on cron.' },
     ],
     stack: ['React 19', 'Node.js', 'MongoDB', 'IndexedDB', 'Service Workers', 'Web Push', 'Docker'],
-    live: 'https://journal-app-five-iota.vercel.app',
     code: 'https://github.com/Srusti118/DearDiary-JournalApp',
     tone: 'peach',
   },
@@ -78,11 +78,33 @@ export const projects: readonly Project[] = [
       { title: 'Built for action', body: 'Designed around conversion states and intent, not vanity charts.' },
     ],
     stack: ['TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Zod'],
+    code: 'https://github.com/Srusti118/leadx',
     tone: 'mint',
   },
 ]
 
-export const moreBuilds = [
+export interface WorkbenchBuild {
+  name: string
+  body: string
+  stack: string
+  href: string
+  badge?: string
+}
+
+export const moreBuilds: readonly WorkbenchBuild[] = [
+  {
+    name: 'ToDoAppJS',
+    body: 'The 15-day sprint app: one new full-stack concept every day, in strict TypeScript.',
+    stack: 'TypeScript · React · Node.js',
+    href: 'https://github.com/Srusti118/ToDoAppJS',
+  },
+  {
+    name: 'Arkodee',
+    badge: 'Group project',
+    body: 'Real-time 1v1 gamified coding battle arena with Action Points, live sabotages, ELO ratings and a sandboxed runner.',
+    stack: 'React · Django REST · Socket.IO · PostgreSQL',
+    href: 'https://github.com/ARKodee/ARKodee',
+  },
   {
     name: 'Live Auction',
     body: 'Real-time bidding with single-winner resolution and anti-sniping extensions.',
@@ -95,13 +117,60 @@ export const moreBuilds = [
     stack: 'Java · SQL',
     href: 'https://github.com/Srusti118/BrainCrate---the-developer-productivity-kit',
   },
+]
+
+export interface CommunityStory {
+  id: string
+  name: string
+  role: string
+  when: string
+  summary: string
+  highlights: readonly string[]
+  tags: readonly string[]
+  image: string
+  imageAlt: string
+  imagePosition: string
+}
+
+export const community: readonly CommunityStory[] = [
   {
-    name: 'ToDoAppJS',
-    body: 'The 15-day sprint app: one new full-stack concept every day, in strict TypeScript.',
-    stack: 'TypeScript · React · Node.js',
-    href: 'https://to-do-app-js-alpha.vercel.app',
+    id: 'binarybrains',
+    name: 'BinaryBrains',
+    role: 'Co-Founder · 1,200+ student developers',
+    when: '2024 – now',
+    summary:
+      'Co-founded a peer-led student tech community around practical AI workshops, hands-on study cohorts, and sharing real internship and engineering journeys without the gatekeeping.',
+    highlights: [
+      'Hosted interactive AI & developer tooling workshops where students built and shipped live workflows together.',
+      'Curated daily tech updates, peer-learning cohorts, and internship referral channels for 1,200+ members.',
+    ],
+    tags: ['AI workshops', 'Peer cohorts', 'Community building'],
+    image: '/images/binarybrains-workshop.jpg',
+    imageAlt: 'BinaryBrains AI workshop group photo with attendees smiling',
+    imagePosition: 'object-center',
   },
-] as const
+  {
+    id: 'jug',
+    name: 'JUG Ahmedabad',
+    role: 'Volunteer & Student Outreach',
+    when: '2025 – now',
+    summary:
+      'Volunteering behind the scenes at Java User Group Ahmedabad — including Ahmedabad Community Day ’25 — helping connect local students with senior Java and backend engineers.',
+    highlights: [
+      'Supported event logistics, speaker coordination, and attendee check-in at Community Day ’25 for Java.',
+      'Bridged campus developers with Ahmedabad’s wider backend and JVM engineering community.',
+    ],
+    tags: ['Community Day ’25', 'JUG Ahmedabad', 'Speaker ops'],
+    image: '/images/jug-community-day.jpg',
+    imageAlt: 'Srusti volunteering at Ahmedabad Community Day 25 for Java',
+    imagePosition: 'object-[50%_28%]',
+  },
+]
+
+export const resume = {
+  pdfUrl: '/Srusti_Patel_Resume.pdf',
+  fileName: 'Srusti_Deepak_Patel_Resume.pdf',
+} as const
 
 export const journey = [
   {
@@ -110,7 +179,7 @@ export const journey = [
     org: 'Tezi App',
     body: 'Got in through a 15-day sprint, learning one core topic a day, then went straight to review-driven production work.',
     bullets: [
-      'Shipped my first production PR on the Journal app: oRPC, Orchid ORM, Better Auth, PostgreSQL, Docker.',
+      'Built and shipped a full-stack To-Do app during a 15-day onboarding sprint: ORM modeling, Zod, Better Auth, Sentry, React Hook Form, and PWA fundamentals.',
       'Owned the UI, API integration, state, Sentry and migrations for HelioCoach, launched on Product Hunt.',
       'Learned Flutter & Dart on the job to port HelioCoach from PWA to native mobile.',
     ],
@@ -148,9 +217,11 @@ export const spi = [
 ] as const
 
 export const stack = [
-  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'Dart', 'Python', 'Rust', 'Solidity'] },
-  { group: 'Frontend & mobile', items: ['React 19', 'Next.js', 'Flutter', 'Tailwind CSS', 'PWAs', 'Motion'] },
-  { group: 'Backend & real-time', items: ['Node.js', 'Express', 'oRPC', 'Socket.IO', 'WebSockets', 'WebRTC', 'SSE', 'Spring Boot'] },
-  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Orchid ORM', 'Mongoose', 'IndexedDB'] },
-  { group: 'Tooling', items: ['Docker', 'Better Auth', 'Zod', 'TanStack Query', 'Zustand', 'Sentry', 'OpenAPI', 'Vercel', 'AWS', 'Linux'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'Dart', 'Python', 'Rust (basics)'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'Flutter', 'Three.js'] },
+  { group: 'Backend', items: ['Node.js', 'Express.js', 'oRPC', 'REST APIs', 'Socket.IO', 'WebRTC', 'Server Sent Events', 'Spring Boot'] },
+  { group: 'Databases & ORMs', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Orchid ORM', 'Mongoose', 'IndexedDB'] },
+  { group: 'DevOps & Tools', items: ['Git', 'GitHub', 'Docker', 'AWS', 'Vercel', 'Cloudinary', 'Sentry', 'Swagger', 'Linux'] },
+  { group: 'Libraries', items: ['Better Auth', 'Zod', 'Zustand', 'TanStack Query', 'React Hook Form', 'Ethers.js'] },
+  { group: 'AI', items: ['Claude', 'Codex', 'Antigravity', 'Cursor', 'Custom Skills', 'Working with Plugins'] },
 ] as const
