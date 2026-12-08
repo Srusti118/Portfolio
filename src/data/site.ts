@@ -27,6 +27,7 @@ export interface Project {
   summary: string
   points: readonly { title: string; body: string }[]
   stack: readonly string[]
+  cardImage?: string
   image?: string
   logo: string
   code?: string
@@ -47,6 +48,7 @@ export const projects: readonly Project[] = [
       { title: 'Sessions that stick', body: 'Better Auth with 30-day partitioned cookies (works in WebViews) and a service-worker offline queue.' },
     ],
     stack: ['React', 'Node.js', 'Socket.IO', 'WebRTC', 'Web Crypto', 'MongoDB', 'Better Auth'],
+    cardImage: '/images/yappy-card.jpg',
     image: '/images/yappy-interface.jpeg',
     logo: '/images/yappy-logo.jpeg',
     code: 'https://github.com/Srusti118/Yappy',
@@ -65,6 +67,7 @@ export const projects: readonly Project[] = [
       { title: 'Hardened PWA shell', body: 'Network-first navigation, lazy-chunk recovery, Safari offline detection, VAPID push reminders on cron.' },
     ],
     stack: ['React 19', 'Node.js', 'MongoDB', 'IndexedDB', 'Service Workers', 'Web Push', 'Docker'],
+    cardImage: '/images/deardiary-card.jpg',
     image: '/images/DearDiary-interface.jpg',
     logo: '/images/deardiary-logo.png',
     code: 'https://github.com/Srusti118/DearDiary-JournalApp',
@@ -83,6 +86,7 @@ export const projects: readonly Project[] = [
       { title: 'Built for action', body: 'Designed around conversion states and intent, not vanity charts.' },
     ],
     stack: ['TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Zod'],
+    cardImage: '/images/leadx-card.jpg',
     image: '/images/leadx-interface.jpg',
     logo: '/images/leadx-logo.svg',
     code: 'https://github.com/Srusti118/leadx',

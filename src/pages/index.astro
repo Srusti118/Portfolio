@@ -115,70 +115,102 @@ const spiMin = 8
 
   <main id="top" class="overflow-x-clip">
     <!-- Hero -->
-    <section class="relative overflow-hidden px-5 pt-24 pb-6 sm:pt-28 sm:pb-8">
+    <section class="relative overflow-hidden px-4 pt-22 pb-6 sm:px-5 sm:pt-28 sm:pb-8">
       <div class="ruled pointer-events-none absolute inset-0 -z-10"></div>
-      <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 sm:gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
         <div data-reveal>
-          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs text-ink-2 sm:text-sm">
+          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[11px] text-ink-2 sm:px-3.5 sm:py-1.5 sm:text-sm">
             <span class="relative flex size-2">
               <span class="absolute inline-flex size-full animate-ping rounded-full bg-mint-ink/60"></span>
               <span class="relative inline-flex size-2 rounded-full bg-mint-ink"></span>
             </span>
             {profile.status}
           </p>
-          <h1
-            class="mt-5 font-display text-[clamp(2.35rem,5.2vw,4.25rem)] leading-[0.98] font-extrabold tracking-[-0.035em]"
-          >
-            Hi, I'm Srusti.<br />
-            I engineer <span class="marker">fast, reliable</span> software end to end.
+          <h1 class="mt-4 font-display tracking-[-0.035em] sm:mt-5">
+            <span class="block text-[clamp(2.2rem,8.5vw,4.35rem)] leading-[1.03] font-extrabold">
+              Hi, I'm <span class="marker">Srusti</span>.
+            </span>
+            <span class="mt-2 block text-[clamp(1.15rem,4vw,1.85rem)] leading-[1.28] font-semibold tracking-[-0.02em] text-ink-2 sm:mt-2.5">
+              I engineer fast, reliable software end to end.
+            </span>
           </h1>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">{profile.intro}</p>
-          <div class="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <a href="#work" class="btn btn-primary">
+          <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">{profile.intro}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-3">
+            <a href="#work" class="btn btn-primary !px-4 !py-2.5 !text-sm sm:!px-5 sm:!py-3 sm:!text-[15px]">
               See my work <Icon name="arrow-right" />
             </a>
-            <a href={profile.github} target="_blank" rel="noopener" class="btn btn-ghost">
+            <a href={profile.github} target="_blank" rel="noopener" class="btn btn-ghost !px-4 !py-2.5 !text-sm sm:!px-5 sm:!py-3 sm:!text-[15px]">
               <Icon name="github" /> GitHub
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener" class="btn btn-ghost">
+            <a href={profile.linkedin} target="_blank" rel="noopener" class="btn btn-ghost !px-4 !py-2.5 !text-sm sm:!px-5 sm:!py-3 sm:!text-[15px]">
               <Icon name="linkedin" /> LinkedIn
             </a>
           </div>
-          <p class="mt-6 flex items-center gap-1.5 text-sm text-ink-3">
+          <p class="mt-5 flex items-center gap-1.5 text-sm text-ink-3 sm:mt-6">
             <Icon name="map-pin" class="size-4" />
             {profile.location}
           </p>
         </div>
 
         <!-- Hero portrait -->
-        <div class="relative mx-auto w-full max-w-[380px] sm:max-w-[400px]" data-reveal="1">
+        <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[400px]" data-reveal="1">
           <div class="pointer-events-none absolute -inset-4 -z-10 rounded-[40px] bg-marker/70 blur-2xl" aria-hidden="true"></div>
-          <div class="relative overflow-hidden rounded-[32px] border border-line bg-card p-2 shadow-[0_24px_60px_-28px_rgba(23,20,31,0.35)]">
+          <div class="relative overflow-hidden rounded-[28px] border border-line bg-card p-1.5 shadow-[0_24px_60px_-28px_rgba(23,20,31,0.35)] sm:rounded-[32px] sm:p-2">
             <img
               src="/images/srusti-hero.jpg"
               alt="Srusti Patel speaking with a microphone at a tech workshop"
               width="1000"
-              height="1220"
-              class="aspect-[5/6] w-full rounded-[24px] object-cover object-[50%_12%]"
+              height="1200"
+              class="aspect-[4/4.5] w-full rounded-[22px] object-cover object-[50%_12%] sm:aspect-[5/6] sm:rounded-[24px]"
             />
           </div>
+          <!-- Desktop/tablet floating badges -->
           <div
-            class="float absolute -top-3 -right-2 rounded-2xl border border-line/80 bg-marker px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(23,20,31,.35)] sm:-right-5 sm:px-5 sm:py-3.5"
+            class="float absolute -top-3 -right-5 hidden rounded-2xl border border-line/80 bg-marker px-5 py-3.5 text-ink shadow-[0_18px_40px_-18px_rgba(23,20,31,.35)] sm:block"
             style="--r:3deg; animation-delay:-2s"
           >
-            <p class="font-display text-2xl leading-none font-extrabold sm:text-3xl">10/10 <span class="text-lg sm:text-xl">SPI</span></p>
+            <p class="font-display text-3xl leading-none font-extrabold">10/10 <span class="text-xl">SPI</span></p>
             <p class="mt-1 text-xs leading-snug whitespace-nowrap text-ink/80">#Rank_1 at LJ University</p>
           </div>
           <div
-            class="float card absolute -bottom-3 -left-2 flex items-center gap-3 !rounded-2xl px-3.5 py-2.5 sm:-left-5 sm:px-4 sm:py-3"
+            class="float absolute right-0 bottom-14 hidden rounded-2xl border border-line/80 bg-marker px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(23,20,31,.35)] sm:-right-6 sm:block"
+            style="--r:-3deg; animation-delay:-3s"
+          >
+            <p class="font-display text-2xl leading-none font-extrabold">94.34 <span class="text-base">%ile</span></p>
+            <p class="mt-1 text-xs leading-snug whitespace-nowrap text-ink/80">JEE Mains</p>
+          </div>
+          <div
+            class="float card absolute -bottom-3 -left-5 hidden items-center gap-3 !rounded-2xl px-4 py-3 sm:flex"
             style="--r:-2deg; animation-delay:-4s"
           >
-            <span class="grid size-8 place-items-center rounded-xl bg-marker text-ink sm:size-9">
+            <span class="grid size-9 place-items-center rounded-xl bg-marker text-ink">
               <Icon name="users" class="size-4" />
             </span>
-            <div class="text-xs leading-tight sm:text-sm">
+            <div class="text-sm leading-tight">
               <p class="font-semibold text-ink">Co-Founder · BinaryBrains</p>
               <p class="text-ink-3">1,200+ student developers</p>
+            </div>
+          </div>
+          <!-- Mobile non-overlapping badges -->
+          <div class="mt-3 space-y-2.5 sm:hidden">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-2xl border border-line/80 bg-marker px-3 py-2.5 text-ink">
+                <p class="font-display text-lg leading-none font-extrabold">10/10 SPI</p>
+                <p class="mt-1 text-[11px] leading-tight text-ink/80">#Rank_1 · LJIET</p>
+              </div>
+              <div class="rounded-2xl border border-line/80 bg-marker px-3 py-2.5 text-ink">
+                <p class="font-display text-lg leading-none font-extrabold">94.34 %ile</p>
+                <p class="mt-1 text-[11px] leading-tight text-ink/80">JEE Mains</p>
+              </div>
+            </div>
+            <div class="card flex items-center gap-2.5 !rounded-2xl px-3.5 py-2.5">
+              <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-marker text-ink">
+                <Icon name="users" class="size-3.5" />
+              </span>
+              <div class="min-w-0 text-xs leading-tight">
+                <p class="truncate font-semibold text-ink">Co-Founder · BinaryBrains</p>
+                <p class="truncate text-ink-3">1,200+ student developers</p>
+              </div>
             </div>
           </div>
         </div>
@@ -190,7 +222,67 @@ const spiMin = 8
       <div class="mx-auto max-w-6xl">
         <SectionHead eyebrow="Selected work" title="Things I've" mark="shipped" />
 
-        <div class="mt-6 grid gap-5 sm:mt-7 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Mobile compact accordion view -->
+        <div class="mt-5 space-y-3 md:hidden">
+          {
+            projects.map((p, i) => (
+              <details class="group card overflow-hidden !rounded-2xl" data-reveal={String((i % 3) + 1)}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img
+                      src={p.logo}
+                      alt={`${p.name} logo`}
+                      class="h-10 w-auto shrink-0 rounded-xl bg-white p-1 object-contain shadow-xs ring-1 ring-line"
+                    />
+                    <div class="min-w-0">
+                      <p class={`font-mono text-[10px] tracking-wider uppercase ${toneInk[p.tone]}`}>
+                        0{i + 1} · {p.kicker}
+                      </p>
+                      <h3 class="font-display text-lg font-extrabold tracking-tight text-ink">{p.name}</h3>
+                      <p class="mt-0.5 truncate text-[13px] text-ink-2">{p.line}</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ink-2 transition-colors group-open:border-ink group-open:bg-marker group-open:text-ink">
+                    <span class="group-open:hidden">More info</span>
+                    <span class="hidden group-open:inline">Less</span>
+                    <Icon name="chevron-right" class="size-3.5 transition-transform duration-200 group-open:rotate-90" />
+                  </span>
+                </summary>
+                <div class="border-t border-line px-4 pt-3 pb-4">
+                  {(p.cardImage || p.image) && (
+                    <div class={`${toneBg[p.tone]} mb-3.5 overflow-hidden rounded-xl p-2`}>
+                      <img
+                        src={p.cardImage ?? p.image}
+                        alt={`${p.name} interface`}
+                        loading="lazy"
+                        class="w-full rounded-lg border border-black/10 bg-white object-cover object-top shadow-xs"
+                      />
+                    </div>
+                  )}
+                  <p class="text-[14px] leading-relaxed text-ink-2">{p.summary}</p>
+                  <ul class="mt-3 space-y-2">
+                    {p.points.map((pt) => (
+                      <li class="rounded-xl bg-paper p-3">
+                        <p class="text-[13px] font-semibold text-ink">{pt.title}</p>
+                        <p class="mt-0.5 text-[12.5px] leading-relaxed text-ink-2">{pt.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <p class="font-mono text-[11px] text-ink-3">{p.stack.slice(0, 4).join(' · ')}</p>
+                    {p.code && (
+                      <a href={p.code} target="_blank" rel="noopener" class="btn btn-primary !px-3.5 !py-2 !text-xs">
+                        <Icon name="github" class="size-3.5" /> GitHub Repo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 hidden gap-5 sm:mt-7 md:grid md:grid-cols-2 lg:grid-cols-3">
           {
             projects.map((p, i) => (
               <button
@@ -200,28 +292,32 @@ const spiMin = 8
                 class="group card flex cursor-pointer flex-col overflow-hidden !rounded-3xl text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,20,31,.45)]"
                 data-reveal={String((i % 3) + 1)}
               >
-                <div class={`${toneBg[p.tone]} relative h-[220px] overflow-hidden p-4`}>
-                  {p.image ? (
+                <div class={`${toneBg[p.tone]} relative h-[240px] overflow-hidden p-3`}>
+                  {p.cardImage || p.image ? (
                     <img
-                      src={p.image}
+                      src={p.cardImage ?? p.image}
                       alt={`${p.name} interface`}
                       loading="lazy"
-                      class="size-full rounded-xl border border-black/10 bg-white object-cover object-top shadow-sm transition-transform duration-500 group-hover:scale-[1.03]"
+                      class="size-full rounded-xl border border-black/10 bg-white object-cover object-top shadow-sm transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   ) : (
                     <div class="pointer-events-none h-[340px] origin-top-left transition-transform duration-500 group-hover:scale-[1.02]" style="zoom:.6" aria-hidden="true">
                       <Mockup kind={p.id} />
                     </div>
                   )}
-                  <div class="absolute bottom-3 left-3 flex h-10 items-center rounded-xl bg-white/95 p-1.5 shadow-md ring-1 ring-black/10 backdrop-blur-xs">
-                    <img src={p.logo} alt={`${p.name} logo`} class="h-full w-auto rounded-lg object-contain" />
-                  </div>
                 </div>
                 <div class="flex flex-1 flex-col p-6">
                   <p class={`font-mono text-[11px] tracking-wider uppercase ${toneInk[p.tone]}`}>
                     0{i + 1} · {p.kicker}
                   </p>
-                  <h3 class="mt-2 font-display text-2xl font-extrabold tracking-tight">{p.name}</h3>
+                  <div class="mt-2.5 flex items-center gap-3">
+                    <img
+                      src={p.logo}
+                      alt={`${p.name} logo`}
+                      class="h-9 w-auto shrink-0 rounded-xl bg-white p-1 object-contain shadow-xs ring-1 ring-line"
+                    />
+                    <h3 class="font-display text-2xl font-extrabold tracking-tight">{p.name}</h3>
+                  </div>
                   <p class="mt-2 text-[15px] leading-snug text-ink-2">{p.line}</p>
                   <div class="mt-4 flex flex-wrap gap-1.5">
                     {p.stack.slice(0, 3).map((s) => (
@@ -260,7 +356,7 @@ const spiMin = 8
                     <img
                       src={p.image}
                       alt={`${p.name} interface`}
-                      class="mx-auto max-h-[360px] w-full rounded-2xl border border-black/10 bg-white object-contain shadow-md"
+                      class="mx-auto max-h-[460px] w-full rounded-2xl border border-black/10 bg-white object-contain shadow-md"
                     />
                   ) : (
                     <div class="mockup-fit h-[340px]">
@@ -323,65 +419,64 @@ const spiMin = 8
 
         <!-- More builds: horizontal scrollable panel -->
         <div class="mt-8 sm:mt-9" data-reveal>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-display text-2xl font-bold tracking-tight">More from the workbench</h3>
-              <p class="mt-1 text-sm text-ink-3">Swipe or scroll across builds, including collaborative team work.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                id="wb-prev"
-                aria-label="Scroll builds left"
-                class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-ink"
-              >
-                <Icon name="chevron-left" class="size-4" />
-              </button>
-              <button
-                type="button"
-                id="wb-next"
-                aria-label="Scroll builds right"
-                class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-ink"
-              >
-                <Icon name="chevron-right" class="size-4" />
-              </button>
-            </div>
+          <div>
+            <h3 class="font-display text-2xl font-bold tracking-tight">More from the workbench</h3>
+            <p class="mt-1 text-sm text-ink-3">Swipe or scroll across builds, including collaborative team work.</p>
           </div>
 
-          <div
-            id="wb-rail"
-            class="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-3 sm:mx-0 sm:px-0"
-          >
-            {
-              moreBuilds.map((b) => (
-                <article class="group card flex w-[80vw] max-w-[330px] shrink-0 snap-start flex-col !rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 sm:w-[340px]">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <a href={b.href} target="_blank" rel="noopener" class="font-display text-xl font-bold transition-colors hover:text-violet">
-                        {b.name}
+          <div class="relative mt-5">
+            <button
+              type="button"
+              id="wb-prev"
+              aria-label="Scroll builds left"
+              class="absolute top-1/2 left-1 z-20 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-card/90 text-ink shadow-md backdrop-blur-sm transition-colors hover:border-ink hover:bg-card sm:-left-4"
+            >
+              <Icon name="chevron-left" class="size-4" />
+            </button>
+            <button
+              type="button"
+              id="wb-next"
+              aria-label="Scroll builds right"
+              class="absolute top-1/2 right-1 z-20 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-card/90 text-ink shadow-md backdrop-blur-sm transition-colors hover:border-ink hover:bg-card sm:-right-4"
+            >
+              <Icon name="chevron-right" class="size-4" />
+            </button>
+
+            <div
+              id="wb-rail"
+              class="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-3 sm:mx-0 sm:px-0"
+            >
+              {
+                moreBuilds.map((b) => (
+                  <article class="group card flex w-[80vw] max-w-[330px] shrink-0 snap-start flex-col !rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 sm:w-[340px]">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <a href={b.href} target="_blank" rel="noopener" class="font-display text-xl font-bold transition-colors hover:text-violet">
+                          {b.name}
+                        </a>
+                        {b.badge && (
+                          <span class="inline-flex items-center gap-1 rounded-full bg-marker px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
+                            <Icon name="users" class="size-3" />
+                            {b.badge}
+                          </span>
+                        )}
+                      </div>
+                      <a
+                        href={b.href}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={`${b.name} GitHub repository`}
+                        class="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink-2 transition-colors hover:border-ink hover:text-ink"
+                      >
+                        <Icon name="github" class="size-4" />
                       </a>
-                      {b.badge && (
-                        <span class="inline-flex items-center gap-1 rounded-full bg-marker px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
-                          <Icon name="users" class="size-3" />
-                          {b.badge}
-                        </span>
-                      )}
                     </div>
-                    <a
-                      href={b.href}
-                      target="_blank"
-                      rel="noopener"
-                      aria-label={`${b.name} GitHub repository`}
-                      class="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink-2 transition-colors hover:border-ink hover:text-ink"
-                    >
-                      <Icon name="github" class="size-4" />
-                    </a>
-                  </div>
-                  <p class="mt-2.5 text-[15px] leading-relaxed text-ink-2">{b.body}</p>
-                  <p class="mt-auto pt-5 font-mono text-xs text-ink-3">{b.stack}</p>
-                </article>
-              ))
-            }
+                    <p class="mt-2.5 text-[15px] leading-relaxed text-ink-2">{b.body}</p>
+                    <p class="mt-auto pt-5 font-mono text-xs text-ink-3">{b.stack}</p>
+                  </article>
+                ))
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -405,17 +500,17 @@ const spiMin = 8
                   class={`absolute top-2.5 left-0 size-[15px] rounded-full border-[3px] border-paper md:left-[176px] ${i === 0 ? 'bg-violet' : 'bg-ink-3'}`}
                 />
                 <p class="pt-1 font-mono text-sm text-ink-3 md:text-right">{j.when}</p>
-                <div class="card !rounded-3xl p-6 sm:p-8 md:ml-6">
+                <div class="card !rounded-3xl p-5 sm:p-8 md:ml-6">
                   <div class="flex flex-wrap items-start justify-between gap-6">
                     <div class="max-w-2xl">
-                      <h3 class="font-display text-2xl font-bold tracking-tight">{j.title}</h3>
+                      <h3 class="font-display text-xl font-bold tracking-tight sm:text-2xl">{j.title}</h3>
                       <p class="mt-1 font-medium text-violet">{j.org}</p>
-                      <p class="mt-4 leading-relaxed text-ink-2">{j.body}</p>
+                      <p class="mt-3.5 text-[15px] leading-relaxed text-ink-2 sm:mt-4 sm:text-base">{j.body}</p>
                     </div>
                     {i === 1 && (
-                      <figure class="rounded-2xl bg-paper p-4" aria-label="SPI by semester: 9.50, 8.89, 9.75, 10.00">
+                      <figure class="w-full rounded-2xl bg-paper p-4 sm:w-auto" aria-label="SPI by semester: 9.50, 8.89, 9.75, 10.00">
                         <figcaption class="font-mono text-[11px] tracking-wider text-ink-3 uppercase">SPI by semester</figcaption>
-                        <div class="mt-3 flex h-24 items-end gap-3">
+                        <div class="mt-3 flex h-24 items-end justify-between gap-2.5 sm:justify-start sm:gap-3">
                           {spi.map((s, k) => (
                             <div class="flex flex-col items-center gap-1.5">
                               <span class="font-mono text-[11px] text-ink-2">{s.value.toFixed(2)}</span>
@@ -427,6 +522,18 @@ const spiMin = 8
                             </div>
                           ))}
                         </div>
+                      </figure>
+                    )}
+                    {i === 2 && (
+                      <figure class="w-full rounded-2xl bg-paper p-4 sm:w-52" aria-label="JEE Mains 94.34 percentile">
+                        <figcaption class="font-mono text-[11px] tracking-wider text-ink-3 uppercase">JEE Mains</figcaption>
+                        <p class="mt-2 font-display text-3xl leading-none font-extrabold text-ink">
+                          94.34 <span class="text-base font-bold text-marker-ink">%ile</span>
+                        </p>
+                        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-marker">
+                          <div class="h-full rounded-full bg-marker-ink" style="width:94.34%" />
+                        </div>
+                        <p class="mt-2 font-mono text-[11px] text-ink-3">Top 5.7% nationwide</p>
                       </figure>
                     )}
                   </div>
@@ -449,7 +556,7 @@ const spiMin = 8
           }
         </ol>
 
-        <!-- Community & Events with background photos -->
+        <!-- Community & Events: horizontal swipe on mobile, 2-column grid on desktop -->
         <div class="mt-8 sm:mt-9" data-reveal>
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -461,11 +568,13 @@ const spiMin = 8
             <p class="text-sm text-ink-3">BinaryBrains AI sessions & JUG Ahmedabad</p>
           </div>
 
-          <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div
+            class="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+          >
             {
               community.map((c, idx) => (
                 <article
-                  class="group card relative overflow-hidden !rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 sm:p-8"
+                  class="group card relative w-[85vw] max-w-[420px] shrink-0 snap-start overflow-hidden !rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 sm:p-8 md:w-auto md:max-w-none md:shrink"
                   data-reveal={String(idx + 1)}
                 >
                   <img
@@ -518,16 +627,26 @@ const spiMin = 8
           mark="build with"
           sub="Full-stack technologies, databases, and AI developer workflows I use to ship production software."
         />
-        <div class="card mt-6 divide-y divide-line !rounded-3xl sm:mt-7" data-reveal>
+        <div class="card mt-6 divide-y divide-line overflow-hidden !rounded-3xl sm:mt-7" data-reveal>
           {
-            stack.map((g) => (
-              <div class="grid gap-3 px-6 py-5 sm:px-8 sm:py-6 md:grid-cols-[220px_1fr] md:items-center">
-                <p class="font-display text-lg font-bold">{g.group}</p>
-                <div class="flex flex-wrap gap-2">
-                  {g.items.map((it) => (
-                    <span class="chip !bg-paper !text-[14px] transition-colors hover:!border-violet hover:!text-violet">{it}</span>
+            stack.map((g, idx) => (
+              <div class="grid gap-2.5 px-5 py-4.5 transition-colors hover:bg-paper/45 sm:px-8 sm:py-5.5 md:grid-cols-[240px_1fr] md:items-baseline md:gap-6">
+                <p class="flex items-baseline gap-2.5 font-display text-[17px] font-bold sm:text-lg">
+                  <span class="font-mono text-xs font-normal text-violet">0{idx + 1}</span>
+                  <span>{g.group}</span>
+                </p>
+                <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-[15px] leading-relaxed text-ink-2 sm:text-[15.5px]">
+                  {g.items.map((it, k) => (
+                    <>
+                      <span class="font-medium text-ink transition-colors decoration-marker decoration-2 underline-offset-4 hover:text-violet hover:underline">
+                        {it}
+                      </span>
+                      {k < g.items.length - 1 && (
+                        <span class="font-mono text-xs text-ink-3/50 select-none" aria-hidden="true">/</span>
+                      )}
+                    </>
                   ))}
-                </div>
+                </p>
               </div>
             ))
           }
@@ -588,23 +707,23 @@ const spiMin = 8
           <div class="rounded-3xl border border-line bg-paper/85 p-5 sm:p-7">
             <p class="font-mono text-[11px] tracking-wider text-ink-3 uppercase">Direct Details</p>
             <dl class="mt-4 divide-y divide-line text-sm sm:text-[15px]">
-              <div class="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0">
+              <div class="flex flex-col items-start gap-1 py-3 first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <dt class="text-ink-3">Email</dt>
-                <dd class="font-medium text-ink">
+                <dd class="font-medium break-all text-ink">
                   <a href={`mailto:${profile.email}`} class="transition-colors hover:text-violet">{profile.email}</a>
                 </dd>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+              <div class="flex flex-col items-start gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <dt class="text-ink-3">Phone</dt>
                 <dd class="font-medium text-ink">
                   <a href={profile.phoneHref} class="transition-colors hover:text-violet">{profile.phone}</a>
                 </dd>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+              <div class="flex flex-col items-start gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <dt class="text-ink-3">Location</dt>
                 <dd class="font-medium text-ink">{profile.location} · IST</dd>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 py-3 last:pb-0">
+              <div class="flex flex-col items-start gap-1 py-3 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <dt class="text-ink-3">Focus</dt>
                 <dd class="font-medium text-ink">Full-Stack · Real-Time · AI Workflows</dd>
               </div>
@@ -714,19 +833,21 @@ const spiMin = 8
     link.addEventListener('click', () => setMenuOpen(false))
   })
 
-  // Workbench horizontal scroll controls
-  const wbRail = document.querySelector<HTMLElement>('#wb-rail')
-  const wbPrev = document.querySelector<HTMLButtonElement>('#wb-prev')
-  const wbNext = document.querySelector<HTMLButtonElement>('#wb-next')
-
-  const scrollWorkbench = (dir: number): void => {
-    if (!wbRail) return
-    const step = Math.min(360, wbRail.clientWidth * 0.8)
-    wbRail.scrollBy({ left: dir * step, behavior: 'smooth' })
+  // Horizontal snap-scroll rail controls (workbench)
+  const bindHorizontalRail = (railId: string, prevId: string, nextId: string): void => {
+    const rail = document.getElementById(railId)
+    const prev = document.getElementById(prevId)
+    const next = document.getElementById(nextId)
+    const scrollRail = (dir: number): void => {
+      if (!rail) return
+      const step = Math.min(480, rail.clientWidth * 0.8)
+      rail.scrollBy({ left: dir * step, behavior: 'smooth' })
+    }
+    prev?.addEventListener('click', () => scrollRail(-1))
+    next?.addEventListener('click', () => scrollRail(1))
   }
 
-  wbPrev?.addEventListener('click', () => scrollWorkbench(-1))
-  wbNext?.addEventListener('click', () => scrollWorkbench(1))
+  bindHorizontalRail('wb-rail', 'wb-prev', 'wb-next')
 
   // Project dialogs: open from card, close via button, backdrop click or Esc (native)
   document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((trigger) => {
