@@ -3,7 +3,7 @@ interface Props {
   eyebrow: string
   title: string
   mark: string
-  sub: string
+  sub?: string
 }
 const { eyebrow, title, mark, sub } = Astro.props
 ---
@@ -13,5 +13,5 @@ const { eyebrow, title, mark, sub } = Astro.props
   <h2 class="mt-3 font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1] font-extrabold tracking-[-0.03em]">
     {title} <span class="marker">{mark}</span>
   </h2>
-  <p class="mt-4 text-lg text-ink-2">{sub}</p>
+  {sub && <p class="mt-4 text-lg text-ink-2">{sub}</p>}
 </div>
