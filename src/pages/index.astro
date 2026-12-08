@@ -215,64 +215,67 @@ const spiMin = 8
       <div class="mx-auto max-w-6xl">
         <SectionHead eyebrow="Selected work" title="Things I've" mark="shipped" />
 
-        <!-- Mobile compact dropdown view -->
-        <div class="mt-5 space-y-2.5 md:hidden">
+        <!-- Mobile shorter visible cards with inline More info dropdown -->
+        <div class="mt-5 space-y-4 md:hidden">
           {
             projects.map((p, i) => (
-              <details class="group card overflow-hidden !rounded-2xl">
-                <summary class="cursor-pointer list-none p-4 [&::-webkit-details-marker]:hidden">
-                  <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                      <img
-                        src={p.logo}
-                        alt={`${p.name} logo`}
-                        class="h-9 w-auto shrink-0 rounded-xl bg-white p-1 object-contain shadow-xs ring-1 ring-line"
-                      />
-                      <div>
-                        <p class={`font-mono text-[10px] tracking-wider uppercase ${toneInk[p.tone]}`}>
-                          0{i + 1} · {p.kicker}
-                        </p>
-                        <h3 class="font-display text-lg leading-tight font-extrabold tracking-tight text-ink">{p.name}</h3>
-                      </div>
-                    </div>
-                    <span class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ink-2 transition-colors group-open:border-ink group-open:bg-marker group-open:text-ink">
-                      <span class="group-open:hidden">More</span>
-                      <span class="hidden group-open:inline">Less</span>
-                      <Icon name="chevron-right" class="size-3.5 transition-transform duration-200 group-open:rotate-90" />
-                    </span>
-                  </div>
-                  <p class="mt-2.5 text-[13.5px] leading-snug text-ink-2">{p.line}</p>
-                </summary>
-                <div class="border-t border-line px-4 pt-3 pb-4">
-                  {(p.cardImage || p.image) && (
-                    <div class={`${toneBg[p.tone]} mb-3 overflow-hidden rounded-xl px-2.5 pt-2.5 pb-0`}>
-                      <img
-                        src={p.cardImage ?? p.image}
-                        alt={`${p.name} interface`}
-                        loading="lazy"
-                        class="aspect-[16/10] w-full rounded-t-lg border border-b-0 border-black/10 bg-white object-cover object-top shadow-xs"
-                      />
+              <article class="card overflow-hidden !rounded-2xl">
+                <div class={`${toneBg[p.tone]} relative h-[145px] overflow-hidden px-3 pt-3 pb-0`}>
+                  {p.cardImage || p.image ? (
+                    <img
+                      src={p.cardImage ?? p.image}
+                      alt={`${p.name} interface`}
+                      loading="lazy"
+                      class="size-full rounded-t-xl border border-b-0 border-black/10 bg-white object-cover object-top shadow-xs"
+                    />
+                  ) : (
+                    <div class="pointer-events-none h-[240px] origin-top-left" style="zoom:.48" aria-hidden="true">
+                      <Mockup kind={p.id} />
                     </div>
                   )}
-                  <p class="text-[13.5px] leading-relaxed text-ink-2">{p.summary}</p>
-                  <ul class="mt-2.5 space-y-1.5">
-                    {p.points.map((pt) => (
-                      <li class="rounded-xl bg-paper px-3 py-2.5">
-                        <p class="text-[13px] font-semibold text-ink">{pt.title}</p>
-                        <p class="mt-0.5 text-[12px] leading-relaxed text-ink-2">{pt.body}</p>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <p class="font-mono text-[11px] text-ink-3">{p.stack.slice(0, 4).join(' · ')}</p>
-                    {p.code && (
-                      <a href={p.code} target="_blank" rel="noopener" class="btn btn-primary !px-3.5 !py-2 !text-xs">
-                        <Icon name="github" class="size-3.5" /> GitHub Repo
-                      </a>
-                    )}
-                  </div>
                 </div>
-              </details>
+                <div class="p-4">
+                  <p class={`font-mono text-[10px] tracking-wider uppercase ${toneInk[p.tone]}`}>
+                    0{i + 1} · {p.kicker}
+                  </p>
+                  <div class="mt-1.5 flex items-center gap-2.5">
+                    <img
+                      src={p.logo}
+                      alt={`${p.name} logo`}
+                      class="h-8 w-auto shrink-0 rounded-lg bg-white p-1 object-contain shadow-xs ring-1 ring-line"
+                    />
+                    <h3 class="font-display text-xl font-extrabold tracking-tight text-ink">{p.name}</h3>
+                  </div>
+                  <p class="mt-2 text-[13.5px] leading-snug text-ink-2">{p.line}</p>
+
+                  <details class="group mt-3">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden">
+                      <span class="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 font-mono text-[11px] font-medium text-ink transition-colors group-open:border-ink group-open:bg-marker">
+                        <span class="group-open:hidden">More info</span>
+                        <span class="hidden group-open:inline">Hide info</span>
+                        <Icon name="chevron-right" class="size-3.5 transition-transform duration-200 group-open:rotate-90" />
+                      </span>
+                      {p.code && (
+                        <a href={p.code} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink-2 hover:text-violet">
+                          <Icon name="github" class="size-3.5" /> GitHub
+                        </a>
+                      )}
+                    </summary>
+                    <div class="mt-3 space-y-2.5 border-t border-line pt-3">
+                      <p class="text-[13.5px] leading-relaxed text-ink-2">{p.summary}</p>
+                      <ul class="space-y-1.5">
+                        {p.points.map((pt) => (
+                          <li class="rounded-xl bg-paper px-3 py-2">
+                            <p class="text-[12.5px] font-semibold text-ink">{pt.title}</p>
+                            <p class="mt-0.5 text-[12px] leading-relaxed text-ink-2">{pt.body}</p>
+                          </li>
+                        ))}
+                      </ul>
+                      <p class="font-mono text-[11px] text-ink-3">{p.stack.join(' · ')}</p>
+                    </div>
+                  </details>
+                </div>
+              </article>
             ))
           }
         </div>
@@ -495,58 +498,58 @@ const spiMin = 8
           sub="From competitive math to shipping production software and growing student dev communities."
         />
 
-        <ol class="relative mt-5 space-y-3 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-line sm:mt-6 sm:space-y-4 md:before:left-[183px]">
+        <ol class="relative mt-5 space-y-3 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-line sm:mt-8 sm:space-y-5 md:before:left-[183px]">
           {
             journey.map((j, i) => (
               <li class="relative grid gap-2.5 pl-7 md:grid-cols-[160px_1fr] md:gap-12 md:pl-0" data-reveal={String((i % 3) + 1)}>
                 <span
-                  class={`absolute top-2 left-0 size-[15px] rounded-full border-[3px] border-paper md:left-[176px] ${i === 0 ? 'bg-violet' : 'bg-ink-3'}`}
+                  class={`absolute top-2.5 left-0 size-[15px] rounded-full border-[3px] border-paper md:left-[176px] ${i === 0 ? 'bg-violet' : 'bg-ink-3'}`}
                 />
-                <p class="pt-0.5 font-mono text-xs text-ink-3 sm:text-sm md:text-right">{j.when}</p>
-                <div class="card !rounded-2xl p-4 sm:!rounded-3xl sm:p-6 md:ml-6">
+                <p class="pt-0.5 font-mono text-xs text-ink-3 sm:pt-1 sm:text-sm md:text-right">{j.when}</p>
+                <div class="card !rounded-2xl p-4 sm:!rounded-3xl sm:p-8 md:ml-6">
                   <div class="max-w-2xl">
-                    <h3 class="font-display text-lg font-bold tracking-tight sm:text-xl">{j.title}</h3>
-                    <p class="mt-0.5 text-sm font-medium text-violet sm:text-[15px]">{j.org}</p>
-                    <p class="mt-2.5 text-[14px] leading-relaxed text-ink-2 sm:text-[15px]">{j.body}</p>
+                    <h3 class="font-display text-lg font-bold tracking-tight sm:text-2xl">{j.title}</h3>
+                    <p class="mt-0.5 text-sm font-medium text-violet sm:mt-1 sm:text-base">{j.org}</p>
+                    <p class="mt-2.5 text-[14px] leading-relaxed text-ink-2 sm:mt-3.5 sm:text-base">{j.body}</p>
                   </div>
-                  <ul class="mt-3 space-y-1">
+                  <ul class="mt-4 hidden space-y-2 sm:block">
                     {j.bullets.map((b) => (
-                      <li class="flex gap-2.5 text-[13.5px] leading-snug text-ink-2 sm:text-[14px]">
-                        <span class="mt-[8px] h-px w-2.5 shrink-0 bg-ink-3" />
+                      <li class="flex gap-3 text-[15px] leading-relaxed text-ink-2">
+                        <span class="mt-[9px] h-px w-3 shrink-0 bg-ink-3" />
                         {b}
                       </li>
                     ))}
                   </ul>
                   {i === 1 && (
-                    <figure class="mt-4 w-full rounded-xl bg-paper p-3.5 sm:w-fit sm:rounded-2xl" aria-label="SPI by semester: 9.50, 8.89, 9.75, 10.00">
-                      <figcaption class="font-mono text-[10px] tracking-wider text-ink-3 uppercase">SPI by semester</figcaption>
-                      <div class="mt-2.5 flex h-18 items-end justify-between gap-3 sm:justify-start sm:gap-3.5">
+                    <figure class="mt-3.5 w-full rounded-xl bg-paper p-3 sm:mt-5 sm:w-fit sm:rounded-2xl sm:p-4" aria-label="SPI by semester: 9.50, 8.89, 9.75, 10.00">
+                      <figcaption class="font-mono text-[10px] tracking-wider text-ink-3 uppercase sm:text-[11px]">SPI by semester</figcaption>
+                      <div class="mt-2.5 flex h-18 items-end justify-between gap-3 sm:mt-3 sm:h-24 sm:justify-start sm:gap-3.5">
                         {spi.map((s, k) => (
-                          <div class="flex flex-col items-center gap-1">
-                            <span class="font-mono text-[10px] text-ink-2">{s.value.toFixed(2)}</span>
+                          <div class="flex flex-col items-center gap-1 sm:gap-1.5">
+                            <span class="font-mono text-[10px] text-ink-2 sm:text-[11px]">{s.value.toFixed(2)}</span>
                             <span
                               class={`w-7 rounded-t-md ${k === spi.length - 1 ? 'bg-marker-ink' : 'border border-marker-ink/20 border-b-0 bg-marker'}`}
-                              style={`height:${((s.value - spiMin) / (10 - spiMin)) * 42 + 8}px`}
+                              style={`height:${((s.value - spiMin) / (10 - spiMin)) * 56 + 8}px`}
                             />
-                            <span class="font-mono text-[10px] text-ink-3">{s.sem}</span>
+                            <span class="font-mono text-[10px] text-ink-3 sm:text-[11px]">{s.sem}</span>
                           </div>
                         ))}
                       </div>
                     </figure>
                   )}
                   {i === 2 && (
-                    <figure class="mt-4 w-full rounded-xl bg-paper p-3.5 sm:w-60 sm:rounded-2xl" aria-label="JEE Mains 94.34 percentile">
-                      <figcaption class="font-mono text-[10px] tracking-wider text-ink-3 uppercase">JEE Mains</figcaption>
-                      <p class="mt-1.5 font-display text-2xl leading-none font-extrabold text-ink">
-                        94.34 <span class="text-sm font-bold text-marker-ink">%ile</span>
+                    <figure class="mt-3.5 w-full rounded-xl bg-paper p-3 sm:mt-5 sm:w-64 sm:rounded-2xl sm:p-4" aria-label="JEE Mains 94.34 percentile">
+                      <figcaption class="font-mono text-[10px] tracking-wider text-ink-3 uppercase sm:text-[11px]">JEE Mains</figcaption>
+                      <p class="mt-1.5 font-display text-2xl leading-none font-extrabold text-ink sm:text-3xl">
+                        94.34 <span class="text-sm font-bold text-marker-ink sm:text-base">%ile</span>
                       </p>
-                      <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-marker">
+                      <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-marker sm:h-2">
                         <div class="h-full rounded-full bg-marker-ink" style="width:94.34%" />
                       </div>
-                      <p class="mt-1.5 font-mono text-[10px] text-ink-3">Top 5.7% nationwide</p>
+                      <p class="mt-1.5 font-mono text-[10px] text-ink-3 sm:text-[11px]">Top 5.7% nationwide</p>
                     </figure>
                   )}
-                  <div class="mt-3.5 flex flex-wrap gap-1.5">
+                  <div class="mt-3.5 flex flex-wrap gap-1.5 sm:mt-5">
                     {j.tags.map((t) => (
                       <span class="rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[11px] text-ink-2">{t}</span>
                     ))}
@@ -576,14 +579,14 @@ const spiMin = 8
             {
               community.map((c, idx) => (
                 <article
-                  class="group card relative w-[82vw] max-w-[360px] shrink-0 snap-start overflow-hidden !rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 sm:!rounded-3xl sm:p-6 md:w-auto md:max-w-none md:shrink"
+                  class="group card relative w-[82vw] max-w-[360px] shrink-0 snap-start overflow-hidden !rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 sm:!rounded-3xl md:w-auto md:max-w-none md:shrink md:p-8"
                   data-reveal={String(idx + 1)}
                 >
                   <img
                     src={c.image}
                     alt={c.imageAlt}
                     loading="lazy"
-                    class={`pointer-events-none absolute inset-0 size-full object-cover ${c.imagePosition} opacity-[0.34] transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-[0.46]`}
+                    class={`pointer-events-none absolute inset-0 size-full object-cover ${c.imagePosition} opacity-[0.34] transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-[0.48]`}
                   />
                   <div
                     class="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/95 via-card/75 to-card/50"
@@ -591,14 +594,22 @@ const spiMin = 8
                   />
                   <div class="relative z-10 flex h-full flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="rounded-full bg-marker/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink shadow-xs">
+                      <span class="rounded-full bg-marker/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink shadow-xs md:px-3 md:py-1">
                         {c.when}
                       </span>
-                      <span class="rounded-full bg-card/85 px-2.5 py-0.5 font-mono text-[11px] text-ink backdrop-blur-xs">{c.role}</span>
+                      <span class="rounded-full bg-card/85 px-2.5 py-0.5 font-mono text-[11px] text-ink backdrop-blur-xs md:text-xs">{c.role}</span>
                     </div>
-                    <h4 class="mt-3 font-display text-xl font-extrabold tracking-tight sm:text-2xl">{c.name}</h4>
-                    <p class="mt-2 text-[13.5px] leading-relaxed font-medium text-ink/90 sm:text-[14.5px]">{c.summary}</p>
-                    <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+                    <h4 class="mt-3 font-display text-xl font-extrabold tracking-tight drop-shadow-[0_1px_8px_rgba(255,253,249,0.9)] md:mt-4 md:text-3xl">{c.name}</h4>
+                    <p class="mt-2 text-[13.5px] leading-relaxed font-medium text-ink/90 md:mt-3 md:text-[15px]">{c.summary}</p>
+                    <ul class="mt-4 hidden space-y-2 rounded-2xl bg-card/75 p-3.5 backdrop-blur-[2px] md:block">
+                      {c.highlights.map((h) => (
+                        <li class="flex gap-2.5 text-sm leading-relaxed text-ink">
+                          <span class="mt-[9px] h-px w-3 shrink-0 bg-violet" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="mt-auto flex flex-wrap gap-1.5 pt-4 md:pt-5">
                       {c.tags.map((t) => (
                         <span class="rounded-md border border-line bg-card/90 px-2 py-0.5 font-mono text-[11px] text-ink-2 backdrop-blur-xs">{t}</span>
                       ))}
