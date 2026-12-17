@@ -17,7 +17,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/srusti-patel-b8302b333/',
 } as const
 
-export type Mock = 'leadx' | 'yappy' | 'diary'
+export type Mock = 'afterhours' | 'yappy' | 'diary'
 
 export interface Project {
   id: Mock
@@ -30,6 +30,7 @@ export interface Project {
   cardImage?: string
   image?: string
   logo: string
+  live?: string
   code?: string
   tone: 'violet' | 'mint' | 'peach'
 }
@@ -74,22 +75,23 @@ export const projects: readonly Project[] = [
     tone: 'mint',
   },
   {
-    id: 'leadx',
-    name: 'LeadX',
-    kicker: 'Lead generation & qualification',
-    line: 'Raw outreach signals in, a clean prospect pipeline out.',
+    id: 'afterhours',
+    name: 'AfterHours',
+    kicker: 'Full-stack OTT platform · Adaptive HLS',
+    line: 'Adaptive video streaming with multi-language audio & signed streams.',
     summary:
-      'Replaces messy outreach spreadsheets with one workspace that captures, enriches and qualifies leads, validating every payload before it reaches the board.',
+      'An open-source OTT streaming platform built with Next.js 16 and Prisma. Streams 1080p/720p/480p HLS ladders with mid-scene audio switching, WebVTT captions, sprite timeline previews, Kids Mode profiles, and tier-gated JWT stream tokens.',
     points: [
-      { title: 'Staged pipeline', body: 'Capture → enrich → qualify → hand off, so operators go from discovery to follow-up in one place.' },
-      { title: 'Contract safety', body: 'Zod schemas at every API boundary; malformed prospects never reach the board.' },
-      { title: 'Built for action', body: 'Designed around conversion states and intent, not vanity charts.' },
+      { title: 'Adaptive HLS & hls.js', body: '1080p/720p/480p ladder with demuxed 4-language audio switching, WebVTT captions, and FFmpeg sprite-sheet previews.' },
+      { title: 'Signed streams & plans', body: 'Short-lived scoped JWT stream tokens, HTTP Range serving, household profiles with Kids Mode, and FREE/PLUS/CINEMA gating.' },
+      { title: 'Studio QoE analytics', body: 'Tracks time to first frame, rebuffer ratio, bitrate, and playback heartbeats for Continue Watching and Up Next.' },
     ],
-    stack: ['TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Zod'],
-    cardImage: '/images/leadx-card.jpg',
-    image: '/images/leadx-interface.jpg',
-    logo: '/images/leadx-logo.svg',
-    code: 'https://github.com/Srusti118/leadx',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'hls.js', 'FFmpeg'],
+    cardImage: '/images/afterhours-home.jpg',
+    image: '/images/afterhours-player.jpg',
+    logo: '/images/afterhours-logo.svg',
+    live: 'https://afterhours-n5pa.onrender.com/',
+    code: 'https://github.com/Srusti118/AfterHours',
     tone: 'peach',
   },
 ]

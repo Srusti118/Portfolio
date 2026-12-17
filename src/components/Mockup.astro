@@ -92,30 +92,21 @@ const { kind } = Astro.props
 }
 
 {
-  kind === 'leadx' && (
-    <div class="grid h-full grid-cols-3 gap-2.5">
-      {[
-        { col: 'Captured', n: 24, cards: ['Acme Robotics', 'Northwind'], tint: 'bg-paper' },
-        { col: 'Enriched', n: 11, cards: ['Lumen Health', 'Kitebase'], tint: 'bg-violet-soft' },
-        { col: 'Qualified', n: 6, cards: ['Orbit Labs'], tint: 'bg-mint' },
-      ].map((c) => (
-        <div class="flex flex-col gap-2 rounded-2xl bg-white p-3 shadow-[0_10px_30px_-18px_rgba(23,20,31,.5)]">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="font-medium">{c.col}</span>
-            <span class="font-mono text-ink-3">{c.n}</span>
-          </div>
-          {c.cards.map((name) => (
-            <div class={`rounded-xl ${c.tint} p-2.5`}>
-              <p class="text-[12px] font-medium">{name}</p>
-              <div class="mt-1.5 h-1 w-3/4 rounded-full bg-ink/10" />
-              <div class="mt-1 h-1 w-1/2 rounded-full bg-ink/10" />
-            </div>
-          ))}
-          {c.col === 'Qualified' && (
-            <p class="mt-auto rounded-lg bg-ink px-2 py-1.5 font-mono text-[10px] text-marker">z.parse ✓ 0 errors</p>
-          )}
-        </div>
-      ))}
+  kind === 'afterhours' && (
+    <div class="flex h-full flex-col justify-between rounded-2xl bg-[#0e0e10] p-5 text-white shadow-[0_10px_30px_-18px_rgba(23,20,31,.6)]">
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="font-display font-bold tracking-wide text-[#ff6a1a]">AFTERHOURS</span>
+        <span class="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/75">HLS · 1080p ABR</span>
+      </div>
+      <div class="my-3 flex flex-1 flex-col justify-end rounded-xl border border-white/10 bg-white/[0.04] p-4">
+        <p class="font-mono text-[10px] tracking-widest text-[#ff6a1a] uppercase">Now streaming</p>
+        <p class="mt-1 font-display text-xl font-extrabold">Ironclad Dawn</p>
+        <p class="mt-1 text-xs text-white/60">4 audio tracks · WebVTT captions · sprite timeline</p>
+      </div>
+      <div class="flex items-center justify-between font-mono text-[10px] text-white/60">
+        <span>EN / ES / FR / HI</span>
+        <span class="rounded bg-[#ff6a1a] px-2 py-0.5 font-semibold text-[#0e0e10]">JWT signed ✓</span>
+      </div>
     </div>
   )
 }
